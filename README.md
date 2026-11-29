@@ -1,18 +1,18 @@
 # Business Analytics | 商业分析学习与作品集
 
 **中文**  
-我是 Yan Bei（学号 A215013），UKM 经济与管理学院，工商管理专业，正在向商业分析转型。
+我是颜焙，马来西亚国立大学经济与管理学院，工商管理专业。
 
 这是我的**统一仓库**，把学习练习、课程作业和作品集都放在一起，避免多个仓库来回切换。同时服务于：
-- 回国求职（分析师 / 商业分析相关岗位）
-- 海外商业分析硕士申请
+- 回国求职
+- 海外硕士申请
 
 **English**  
-I am Yan Bei (Student ID: A215013), Faculty of Economics and Management, UKM. Major in Business Administration, transitioning into Business Analytics.
+I am Yan Bei, Faculty of Economics and Management, UKM. Major in Business Administration.
 
 This is my **single unified repository** for learning practice, course assignments, and portfolio projects—so I don’t need to juggle multiple repos. It supports both:
-- Job applications in China (analyst / business analytics roles)
-- Overseas Master’s applications in Business Analytics
+- Job applications in China
+- Overseas Master’s applications
 
 **Repository**: https://github.com/yanbei905-commits/business-analytics
 
