@@ -1,46 +1,3142 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SQL + Python 从基础到进阶 | Bilingual Interactive Studio</title>
-<style>
-body{font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;line-height:1.65;color:#0F172A;background:#F8FAFC}
-h1{font-size:1.5rem;margin-bottom:6px}
-.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px 22px;margin:16px 0}
-a.btn{display:inline-block;background:#2563EB;color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;margin:6px 6px 0 0}
-a.btn.secondary{background:#fff;color:#2563EB;border:1px solid #2563EB}
-.muted{color:#64748B;font-size:0.95rem}
-code{background:#F1F5F9;padding:2px 6px;border-radius:4px}
-</style>
+<html lang="zh-CN" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL + Python 从基础到进阶 | Bilingual Interactive Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-code: #0F172A;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --sql-color: #0D9488;
+      --sql-soft: #F0FDFA;
+      --py-color: #D97706;
+      --py-soft: #FFFBEB;
+      --both-color: #7C3AED;
+      --both-soft: #F5F3FF;
+      --success: #16A34A;
+      --success-soft: #F0FDF4;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --radius: 10px;
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0B1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1E293B;
+      --bg-code: #060A14;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: #1E293B;
+      --border-strong: #334155;
+      --accent: #3B82F6;
+      --accent-hover: #60A5FA;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --sql-color: #2DD4BF;
+      --sql-soft: rgba(45, 212, 191, 0.12);
+      --py-color: #FBBF24;
+      --py-soft: rgba(251, 191, 36, 0.12);
+      --both-color: #A78BFA;
+      --both-soft: rgba(167, 139, 250, 0.12);
+      --success: #4ADE80;
+      --success-soft: rgba(74, 222, 128, 0.12);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    body.lang-zh .en-only { display: none !important; }
+    body.lang-en .zh-only { display: none !important; }
+
+    /* Clean Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 22px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: var(--font-sans);
+    }
+
+    .segmented button.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+      font-family: var(--font-sans);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar-wrap {
+      width: 64px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      flex: 1;
+      max-width: 1460px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Left Sidebar */
+    aside {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      height: calc(100vh - 58px);
+      position: sticky;
+      top: 58px;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: var(--font-sans);
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .stage-group { margin-bottom: 16px; }
+
+    .stage-header {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .lesson-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 3px;
+      transition: all 0.12s;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    .lesson-item:hover { background: var(--bg-subtle); }
+
+    .lesson-item.active {
+      background: var(--accent-soft);
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .lesson-status {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: transparent;
+    }
+
+    .lesson-item.completed .lesson-status {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .lesson-meta { flex: 1; min-width: 0; }
+
+    .lesson-title-row {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.38;
+    }
+
+    .lesson-item.active .lesson-title-row {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      margin-top: 3px;
+    }
+
+    .tag-sql { background: var(--sql-soft); color: var(--sql-color); }
+    .tag-py { background: var(--py-soft); color: var(--py-color); }
+    .tag-both { background: var(--both-soft); color: var(--both-color); }
+
+    /* Main Content */
+    main {
+      padding: 28px 38px 60px;
+      max-width: 940px;
+      width: 100%;
+    }
+
+    .lesson-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .lesson-heading {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .lesson-subheading {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bilingual-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .bilingual-block .en-text {
+      color: var(--text-secondary);
+      font-size: 14px;
+      border-left: 2px solid var(--border-strong);
+      padding-left: 12px;
+    }
+
+    .code-example {
+      background: var(--bg-code);
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.6;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 14px;
+      white-space: pre;
+    }
+
+    .walkthrough {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .walkthrough summary {
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .walkthrough li { margin: 9px 0; }
+    .walkthrough code { font-family: var(--font-mono); }
+    .example-output { margin-top: 10px; }
+    .example-output:empty { display: none; }
+    .project-link { white-space: nowrap; text-decoration: none; }
+
+
+    /* Sandbox */
+    .sandbox-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sandbox-header {
+      background: var(--bg-subtle);
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sandbox-title {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .challenge-prompt {
+      padding: 15px 20px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+
+    textarea.code-editor {
+      width: 100%;
+      min-height: 175px;
+      background: var(--bg-code);
+      color: #F8FAFC;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.6;
+      padding: 16px 18px;
+      border: none;
+      outline: none;
+      resize: vertical;
+      tab-size: 4;
+      display: block;
+    }
+
+    .sandbox-toolbar {
+      padding: 11px 18px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 7px 15px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+      font-family: var(--font-sans);
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 7px 15px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+    }
+
+    .hint-box {
+      display: none;
+      padding: 12px 18px;
+      background: var(--py-soft);
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .hint-box.visible { display: block; }
+
+    .output-pane {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .output-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .console-out {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px 14px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      color: var(--text-primary);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      text-align: left;
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    table.data-table td {
+      padding: 7px 11px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    .verify-banner {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .verify-banner.pass {
+      display: block;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(22, 163, 74, 0.3);
+    }
+
+    .verify-banner.fail {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+    }
+
+    .notes-area {
+      width: 100%;
+      min-height: 80px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .notes-area:focus { border-color: var(--accent); }
+
+    .lesson-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body { padding: 18px 20px; overflow-y: auto; }
+
+    .schema-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .schema-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--bg-app);
+    }
+
+    .schema-card h5 {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--sql-color);
+      margin-bottom: 6px;
+    }
+
+    .schema-card ul {
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .schema-card li {
+      padding: 2px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 880px) {
+      .workspace { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      main { padding: 20px 16px 48px; }
+    }
+    .advanced-track { display: none; padding: 0; margin: 0; border: 0; }
+    .advanced-track h1 { margin: 0 0 8px; }
+    .advanced-track .intro { max-width: 900px; line-height: 1.75; color: var(--text-muted); }
+    .advanced-track details { margin: 14px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-surface); overflow: hidden; }
+    .advanced-track summary { padding: 16px 18px; cursor: pointer; font-weight: 700; }
+    .advanced-body { padding: 0 18px 20px; line-height: 1.7; }
+    .advanced-body pre { padding: 16px; overflow: auto; border-radius: 9px; background: #17231e; color: #e5eee7; font: 12px/1.65 ui-monospace, Consolas, monospace; }
+    .advanced-body h3 { margin: 20px 0 5px; }
+    .advanced-body .deliverable { padding: 12px 14px; border-left: 3px solid #8aa56d; background: var(--bg-subtle); border-radius: 5px; }
+  </style>
 </head>
-<body>
-<h1>SQL + Python 从基础到进阶</h1>
-<p class="muted">Bilingual Interactive Studio · 24 lessons · 中英双语</p>
+<body class="lang-bi">
 
-<div class="card">
-<p><strong>完整交互页面文件约 150KB</strong>，GitHub API 工具单次写入有大小限制，无法在这里自动写入完整版。</p>
-<p>请用下面任一方式把清理好的完整 HTML 放进本目录：</p>
-<ol>
-<li><strong>网页上传（推荐，约 20 秒）</strong><br>
-打开：<br>
-<a href="https://github.com/yanbei905-commits/business-analytics/upload/main/01-learning/sql-python-academy">https://github.com/yanbei905-commits/business-analytics/upload/main/01-learning/sql-python-academy</a><br>
-把 <code>sql-python-zero-to-mastery.html</code> 拖进去，Commit changes。</li>
-<li><strong>本地 git</strong>
-<pre style="background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;overflow:auto;font-size:12px">git clone https://github.com/yanbei905-commits/business-analytics.git
-cd business-analytics
-# 把清理好的 html 放到：
-# 01-learning/sql-python-academy/sql-python-zero-to-mastery.html
-git add 01-learning/sql-python-academy/sql-python-zero-to-mastery.html
-git commit -m "Add full SQL+Python interactive studio"
-git push</pre>
-</li>
-</ol>
+<header>
+  <div class="brand">
+    <span class="brand-badge">SQL + PY</span>
+    <span>从基础到进阶 / Foundations to Advanced</span>
+  </div>
+
+  <div class="header-controls">
+    <div class="segmented" title="语言切换 / Language Switcher">
+      <button type="button" data-lang="bi" class="active" onclick="setLangMode('bi')">中英双语</button>
+      <button type="button" data-lang="zh" onclick="setLangMode('zh')">仅中文</button>
+      <button type="button" data-lang="en" onclick="setLangMode('en')">EN Only</button>
+    </div>
+
+    <button type="button" class="btn-ghost" onclick="openModal('schemaModal')">
+      <span>🗄️</span>
+      <span class="zh-only">数据表</span>
+      <span class="en-only">Tables</span>
+    </button>
+
+    <button type="button" class="btn-ghost" onclick="openModal('glossaryModal')">
+      <span>📖</span>
+      <span class="zh-only">术语表</span>
+      <span class="en-only">Glossary</span>
+    </button>
+
+    <button type="button" class="btn-ghost" onclick="exportMarkdownNotes()">
+      <span>⬇️</span>
+      <span class="zh-only">导出笔记</span>
+      <span class="en-only">Export .md</span>
+    </button>
+
+    <a class="btn-primary project-link" href="#" title="Full project zip (add when ready)">完整项目代码 / Full Project</a>
+
+    <button type="button" class="btn-ghost" onclick="openAdvanced()"><span class="zh-only">进阶训练</span><span class="en-only">Advanced</span></button>
+
+    <button type="button" class="btn-ghost" id="themeBtn" onclick="toggleTheme()">🌙</button>
+
+    <div class="progress-pill">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width: 0%;"></div></div>
+      <span id="progressText">0 / 24</span>
+    </div>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside>
+    <input type="text" id="lessonSearch" class="search-input" placeholder="搜索课程 / Search lessons..." oninput="renderSidebar()">
+    <button type="button" class="lesson-item" id="advancedNavButton" onclick="openAdvanced()"><span class="lesson-status">✦</span><div class="lesson-meta"><div class="lesson-title-row"><strong>+</strong><span class="zh-only">进阶专题训练</span><span class="en-only">Advanced track</span></div><span class="tag tag-both">SQL + PY</span></div></button>
+    <div id="curriculumNav"><div class="stage-group">
+      <div class="stage-header">
+        <span class="zh-only">第 1 阶段：零基础入门</span>
+        <span class="en-only">Stage 1: Absolute Basics</span>
+      </div><button type="button" class="lesson-item active " onclick="selectLesson('1.1')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>1.1</strong>
+            <span class="zh-only">Python 第一步：变量、数字与 print() 输出</span>
+            <span class="en-only">Python First Steps: Variables, Numbers &amp; print()</span>
+          </div>
+          <span class="tag tag-py">PY</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('1.2')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>1.2</strong>
+            <span class="zh-only">SQL 第一步：认识数据表与 SELECT 查询</span>
+            <span class="en-only">SQL First Steps: Tables &amp; Basic SELECT</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('1.3')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>1.3</strong>
+            <span class="zh-only">Python 字符串拼接与 f-string 格式化</span>
+            <span class="en-only">Python Strings &amp; f-string Formatting</span>
+          </div>
+          <span class="tag tag-py">PY</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('1.4')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>1.4</strong>
+            <span class="zh-only">SQL 条件筛选：WHERE 与比较运算符</span>
+            <span class="en-only">SQL Filtering with WHERE &amp; Comparison Operators</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button></div><div class="stage-group">
+      <div class="stage-header">
+        <span class="zh-only">第 2 阶段：条件判断与数据排序</span>
+        <span class="en-only">Stage 2: Logic, Filtering &amp; Sorting</span>
+      </div><button type="button" class="lesson-item  " onclick="selectLesson('2.1')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>2.1</strong>
+            <span class="zh-only">Python 条件判断：if / elif / else</span>
+            <span class="en-only">Python Conditionals: if / elif / else</span>
+          </div>
+          <span class="tag tag-py">PY</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('2.2')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>2.2</strong>
+            <span class="zh-only">SQL 排序、限制条数与去重 (ORDER BY / LIMIT / DISTINCT)</span>
+            <span class="en-only">SQL Sorting, Limiting &amp; Deduplication</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('2.3')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>2.3</strong>
+            <span class="zh-only">Python 循环入门：for 循环与累加器</span>
+            <span class="en-only">Python Loops: for Loops &amp; Accumulators</span>
+          </div>
+          <span class="tag tag-py">PY</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('2.4')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>2.4</strong>
+            <span class="zh-only">SQL 多值匹配 (IN)、模糊搜索 (LIKE) 与空值 (IS NULL)</span>
+            <span class="en-only">SQL IN, LIKE Pattern Matching &amp; IS NULL</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button></div><div class="stage-group">
+      <div class="stage-header">
+        <span class="zh-only">第 3 阶段：数据结构与分组统计</span>
+        <span class="en-only">Stage 3: Data Containers &amp; Aggregation</span>
+      </div><button type="button" class="lesson-item  " onclick="selectLesson('3.1')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>3.1</strong>
+            <span class="zh-only">Python 列表 (List) 与列表推导式</span>
+            <span class="en-only">Python Lists &amp; List Comprehensions</span>
+          </div>
+          <span class="tag tag-py">PY</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('3.2')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>3.2</strong>
+            <span class="zh-only">SQL 聚合函数：COUNT, SUM, AVG, MIN / MAX</span>
+            <span class="en-only">SQL Aggregate Functions: COUNT, SUM, AVG, MIN / MAX</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('3.3')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>3.3</strong>
+            <span class="zh-only">Python 字典 (Dict) 与集合 (Set) 高速查找</span>
+            <span class="en-only">Python Dictionaries (Dict) &amp; Sets for Fast Lookup</span>
+          </div>
+          <span class="tag tag-py">PY</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('3.4')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>3.4</strong>
+            <span class="zh-only">SQL 分组统计：GROUP BY 与 HAVING 过滤</span>
+            <span class="en-only">SQL Grouping with GROUP BY &amp; HAVING</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button></div><div class="stage-group">
+      <div class="stage-header">
+        <span class="zh-only">第 4 阶段：函数封装与多表连接</span>
+        <span class="en-only">Stage 4: Functions &amp; Multi-Table Joins</span>
+      </div><button type="button" class="lesson-item  " onclick="selectLesson('4.1')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>4.1</strong>
+            <span class="zh-only">Python 函数封装与代码复用 (def)</span>
+            <span class="en-only">Writing Reusable Functions in Python (def)</span>
+          </div>
+          <span class="tag tag-py">PY</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('4.2')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>4.2</strong>
+            <span class="zh-only">SQL 多表连接：INNER JOIN 与 LEFT JOIN</span>
+            <span class="en-only">Combining Tables with INNER JOIN &amp; LEFT JOIN</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('4.3')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>4.3</strong>
+            <span class="zh-only">Python 数据清洗与异常容错 (try / except)</span>
+            <span class="en-only">Data Cleaning &amp; Error Handling (try / except)</span>
+          </div>
+          <span class="tag tag-py">PY</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('4.4')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>4.4</strong>
+            <span class="zh-only">SQL 条件分支：CASE WHEN 数据打标与分箱</span>
+            <span class="en-only">Conditional Logic with CASE WHEN</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button></div><div class="stage-group">
+      <div class="stage-header">
+        <span class="zh-only">第 5 阶段：高阶分析与统计建模</span>
+        <span class="en-only">Stage 5: Advanced Analytics &amp; Modeling</span>
+      </div><button type="button" class="lesson-item  " onclick="selectLesson('5.1')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>5.1</strong>
+            <span class="zh-only">SQL 公用表表达式：WITH (CTE) 拆解复杂查询</span>
+            <span class="en-only">Modular Queries with WITH (CTE)</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('5.2')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>5.2</strong>
+            <span class="zh-only">SQL 窗口函数：ROW_NUMBER 分组排名</span>
+            <span class="en-only">Window Functions: Partition Ranking with ROW_NUMBER</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('5.3')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>5.3</strong>
+            <span class="zh-only">SQL 时序偏移：LAG 函数计算前后变化</span>
+            <span class="en-only">Time-Series Analysis with LAG()</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('5.4')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>5.4</strong>
+            <span class="zh-only">Python 统计分析与线性回归基础 (均值、标准差与斜率)</span>
+            <span class="en-only">Statistical Analysis &amp; Linear Regression in Python</span>
+          </div>
+          <span class="tag tag-py">PY</span>
+        </div>
+      </button></div><div class="stage-group">
+      <div class="stage-header">
+        <span class="zh-only">第 6 阶段：双栈工程与综合实战</span>
+        <span class="en-only">Stage 6: Full-Stack Integration &amp; Capstones</span>
+      </div><button type="button" class="lesson-item  " onclick="selectLesson('6.1')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>6.1</strong>
+            <span class="zh-only">SQL 索引原理与高效查询规范 (SARGable)</span>
+            <span class="en-only">SQL Indexes &amp; High-Performance Query Habits</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('6.2')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>6.2</strong>
+            <span class="zh-only">SQL + Python 双剑合璧：连接数据库与安全参数化查询</span>
+            <span class="en-only">Connecting Python &amp; SQL with Safe Parameterized Queries</span>
+          </div>
+          <span class="tag tag-both">SQL + PY</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('6.3')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>6.3</strong>
+            <span class="zh-only">综合实战 I：用户同期群留存与活跃矩阵 (Cohort Analysis)</span>
+            <span class="en-only">Capstone I: User Cohort Retention &amp; Activity Matrix</span>
+          </div>
+          <span class="tag tag-sql">SQL</span>
+        </div>
+      </button><button type="button" class="lesson-item  " onclick="selectLesson('6.4')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>6.4</strong>
+            <span class="zh-only">综合实战 II：SQL + Python 自动化异常检测流水线</span>
+            <span class="en-only">Capstone II: End-to-End SQL + Python Anomaly Detection Pipeline</span>
+          </div>
+          <span class="tag tag-both">SQL + PY</span>
+        </div>
+      </button></div></div>
+  </aside>
+
+  <main><div id="lessonContainer">
+    <div class="lesson-topbar">
+      <div class="breadcrumb">
+        <span class="zh-only">第 1 阶段：零基础入门</span>
+        <span class="en-only">Stage 1: Absolute Basics</span>
+      </div>
+      <span class="tag tag-py">PY</span>
+    </div>
+
+    <h1 class="lesson-heading zh-only">1.1 Python 第一步：变量、数字与 print() 输出</h1>
+    <div class="lesson-subheading en-only">1.1 Python First Steps: Variables, Numbers &amp; print()</div>
+
+    <div class="card">
+      <div class="card-title">💡 知识讲解 / Concept Explanation</div>
+      <div class="bilingual-block">
+        <div class="zh-only">欢迎来到编程世界！在 Python 中，“变量”就像一个贴了标签的储物盒，用来存放数据。用等号 = 把值放进变量里，用 print() 把结果显示在屏幕上。不需要任何复杂配置，现在就开始写你的第一行代码。</div>
+        <div class="en-only en-text">Welcome! In Python, a variable is like a labeled box that stores data. Use = to assign a value to a variable, and print() to display results on screen.</div>
+      </div>
+      <div class="code-example">price = 25
+quantity = 4
+total = price * quantity
+print("Total cost:", total)</div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px;">
+        <button type="button" class="btn-primary" onclick="runExample('1.1')">▶ 运行完整示例 / Run full example</button>
+        <button type="button" class="btn-ghost" onclick="loadExampleIntoEditor('1.1')">把示例放入编辑器 / Edit this example</button>
+      </div>
+      <div id="exampleOutput_1_1" class="example-output"></div>
+      <details class="walkthrough"><summary><span class="zh-only">逐行讲解：先看完整例子，再一步一步跟读</span><span class="en-only">Step-by-step walkthrough</span></summary><ol><li><code>price = 25</code><br><span class="zh-only">步骤 1：读取这一行产生的值，并留意它如何传到下一步。</span><span class="en-only">Step 1: Track the value produced here and how it flows to the next step.</span></li><li><code>quantity = 4</code><br><span class="zh-only">步骤 2：读取这一行产生的值，并留意它如何传到下一步。</span><span class="en-only">Step 2: Track the value produced here and how it flows to the next step.</span></li><li><code>total = price * quantity</code><br><span class="zh-only">步骤 3：读取这一行产生的值，并留意它如何传到下一步。</span><span class="en-only">Step 3: Track the value produced here and how it flows to the next step.</span></li><li><code>print("Total cost:", total)</code><br><span class="zh-only">步骤 4：把当前值输出，便于观察或验证。</span><span class="en-only">Step 4: Print the current value for inspection or verification.</span></li></ol></details>
+    </div>
+
+    <div class="sandbox-card">
+      <div class="sandbox-header">
+        <div class="sandbox-title">⚡ 动手练习 / Hands-on Practice</div>
+        <span style="font-size:12px;color:var(--text-muted);">快捷键: Ctrl / Cmd + Enter</span>
+      </div>
+      <div class="challenge-prompt">
+        <div class="zh-only"><strong>🎯 本课任务：</strong>创建两个变量 a = 15 和 b = 27，计算它们的和存入变量 result，并用 print(result) 打印出来（屏幕输出应包含 42）。</div>
+        <div class="en-only" style="margin-top:4px;color:var(--text-secondary);"><strong>🎯 Task:</strong> Create variables a = 15 and b = 27, store their sum in result, and print(result) (output must include 42).</div>
+      </div>
+      <textarea id="codeEditor" class="code-editor" spellcheck="false" oninput="saveDraftCode('1.1', this.value)"></textarea>
+      <div class="sandbox-toolbar">
+        <div class="btn-group">
+          <button type="button" class="btn-primary" onclick="runSandbox(false)">▶ 运行代码 / Run</button>
+          <button type="button" class="btn-success" onclick="runSandbox(true)">✓ 提交通关 / Verify</button>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-ghost" onclick="loadSolution('1.1')">加载完整参考解答 / Load full reference solution</button>
+          <button type="button" class="btn-ghost" onclick="resetCode('1.1')">↺ 重置 / Reset</button>
+        </div>
+      </div>
+      <div class="output-pane">
+        <div class="output-label">
+          <span>运行结果 / Output</span>
+          <span id="execTime"></span>
+        </div>
+        <div id="outputDisplay" class="console-out">编辑左侧代码后运行；通过检查后再进入下一课。 / Edit the code, run it, then pass the check to continue.</div>
+        <div id="verifyBanner" class="verify-banner"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📝 我的学习笔记 / Personal Notes</div>
+      <textarea class="notes-area" placeholder="写下你的心得或笔记（自动保存在本地，随时可导出为 GitHub Markdown）..." oninput="saveNote('1.1', this.value)"></textarea>
+    </div>
+
+    <div class="lesson-footer-nav">
+      <span></span>
+      <button type="button" class="btn-primary" onclick="selectLesson('1.2')">下一课 (1.2) →</button>
+    </div>
+  </div>
+
+<section class="advanced-track" id="advancedTrack">
+  <h1><span class="zh-only">进阶到熟练：专题训练营</span><span class="en-only">Advanced Mastery Track</span></h1>
+  <p class="intro"><span class="zh-only">这部分不把“看懂示例”当成掌握。每个专题按「问题定义 → 方案 → 完整代码 → 自己实现 → 验收 → 扩展」练习。SQL 样例以 PostgreSQL 为主，特别标注方言；Python 样例面向 Python 3.10+。进阶代码请在本机 PostgreSQL / SQLite、Python 虚拟环境中运行。</span><span class="en-only">Do not equate reading an example with mastery. Each module follows problem → approach → complete example → implementation → review → extension. SQL examples target PostgreSQL unless noted; Python targets 3.10+. Run advanced code in a local database and Python environment.</span><br><span>网页内练习器是入门演示器，并不执行所有数据库方言或 pandas 功能。 / The browser sandbox is an introductory demonstrator, not a full PostgreSQL or pandas runtime.</span></p>
+
+  <details><summary>SQL A1 · <span class="zh-only">窗口函数、并列排名与滚动框架</span><span class="en-only">Window frames, ties, and rolling metrics</span></summary><div class="advanced-body">
+    <p><span class="zh-only"><b>概念：</b>窗口函数保留明细行，同时计算分组指标。先确定粒度（grain）、分区、稳定排序和 frame；默认 frame 遇到并列排序值时可能产生意外的累计结果。</span><span class="en-only"><b>Concept:</b> Window functions retain detail rows while adding group-level calculations. Define the grain, partition, deterministic ordering, and frame explicitly; default frames can behave unexpectedly with peer rows.</span></p>
+    <pre>SELECT customer_id, order_id, order_date, amount,
+       ROW_NUMBER() OVER w AS order_seq,
+       SUM(amount) OVER (
+         PARTITION BY customer_id ORDER BY order_date, order_id
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS lifetime_spend,
+       AVG(amount) OVER (
+         PARTITION BY customer_id ORDER BY order_date, order_id
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) AS last_7_orders_avg
+FROM orders
+WINDOW w AS (PARTITION BY customer_id ORDER BY order_date, order_id);</pre>
+    <p><span class="zh-only"><b>练习：</b>增加最近 3 笔订单移动平均；说明它是最近 3 行而非 3 天。比较 RANK 和 DENSE_RANK。<br><b>验收：</b>行数与订单表相同；同日按 order_id 稳定排序；检查首行、并列值和 NULL。</span><span class="en-only"><b>Exercise:</b> Add a moving average over the last 3 orders and explain why that means rows, not days. Compare RANK with DENSE_RANK.<br><b>Review:</b> Preserve one output row per order, use order_id as a tie-breaker, and check first rows, ties, and NULLs.</span></p>
+  </div></details>
+
+  <details><summary>SQL A2 · <span class="zh-only">事件会话切分：LAG + 累计和</span><span class="en-only">Sessionization with LAG and running sums</span></summary><div class="advanced-body">
+    <p><span class="zh-only"><b>概念：</b>按用户和事件时间排序，使用 LAG 读取前一事件。首事件或间隔超过 30 分钟时标记新会话，再对标记做累计和生成 session_id。业务必须先决定“恰好 30 分钟”是否仍属于同一会话。</span><span class="en-only"><b>Concept:</b> Order events per user, use LAG to inspect the previous timestamp, mark session boundaries, then cumulatively sum the marker. Define whether a gap of exactly 30 minutes starts a new session.</span></p>
+    <pre>WITH ordered AS (
+  SELECT e.*,
+         LAG(event_time) OVER (
+           PARTITION BY user_id ORDER BY event_time, event_id
+         ) AS previous_time
+  FROM events AS e
+), marked AS (
+  SELECT *, CASE
+    WHEN previous_time IS NULL
+      OR event_time - previous_time &gt; INTERVAL '30 minutes' THEN 1
+    ELSE 0 END AS starts_session
+  FROM ordered
+), numbered AS (
+  SELECT *, SUM(starts_session) OVER (
+    PARTITION BY user_id ORDER BY event_time, event_id
+    ROWS UNBOUNDED PRECEDING
+  ) AS session_id
+  FROM marked
+)
+SELECT user_id, session_id, MIN(event_time) AS started_at,
+       MAX(event_time) AS ended_at, COUNT(*) AS event_count
+FROM numbered GROUP BY user_id, session_id;</pre>
+    <p><span class="zh-only"><b>练习：</b>加入会话内首个 traffic_source，测试重复时间戳、跨午夜和迟到事件。<br><b>验收：</b>每条事件仅属于一个会话；边界规则明确；README 写明迟到数据的重算范围。</span><span class="en-only"><b>Exercise:</b> Add the first traffic source per session; test duplicate timestamps, midnight boundaries, and late events.<br><b>Review:</b> Each event belongs to exactly one session, boundary rules are explicit, and the README defines how far late data is recomputed.</span></p>
+  </div></details>
+
+  <details><summary>SQL A3 · <span class="zh-only">漏斗、留存与指标口径</span><span class="en-only">Funnels, retention, and metric definitions</span></summary><div class="advanced-body">
+    <p><span class="zh-only"><b>概念：</b>先把事件定义成用户级事实，再算分母、步骤顺序和窗口。不能直接用原始事件行计数，否则重复埋点会放大转化数。</span><span class="en-only"><b>Concept:</b> Reduce events to user-level facts before calculating denominators, sequence, and time windows. Counting raw event rows can inflate conversion when tracking events repeat.</span></p>
+    <pre>WITH user_steps AS (
+  SELECT user_id,
+    MIN(event_time) FILTER (WHERE event_name='view') AS viewed_at,
+    MIN(event_time) FILTER (WHERE event_name='cart') AS cart_at,
+    MIN(event_time) FILTER (WHERE event_name='purchase') AS bought_at
+  FROM events
+  WHERE event_time &gt;= :start_at AND event_time &lt; :end_at
+  GROUP BY user_id
+)
+SELECT COUNT(*) FILTER (WHERE viewed_at IS NOT NULL) AS viewers,
+       COUNT(*) FILTER (WHERE cart_at &gt;= viewed_at) AS cart_users,
+       COUNT(*) FILTER (WHERE bought_at &gt;= cart_at) AS buyers
+FROM user_steps;</pre>
+    <p><span class="zh-only"><b>练习：</b>加 7 天转化窗口和 channel 分组；比较严格连续步骤与仅要求时间先后；按首次活跃月构建留存矩阵。<br><b>验收：</b>分母为唯一用户；分子不超过前一步；明确归因、时区、重复事件和未成熟 cohort。</span><span class="en-only"><b>Exercise:</b> Add a 7-day conversion window and channel breakdown. Compare strict step-by-step funnels with timestamp-order funnels, then build a cohort retention matrix.<br><b>Review:</b> Use distinct users as the denominator; later steps cannot exceed earlier ones; define attribution, time zone, duplicates, and immature cohorts.</span></p>
+  </div></details>
+
+  <details><summary>SQL A4 · <span class="zh-only">表设计、grain、约束与慢查询</span><span class="en-only">Grain, constraints, and query performance</span></summary><div class="advanced-body">
+    <p><span class="zh-only"><b>概念：</b>先用一句话定义一行代表什么（grain），然后选择主键、外键、唯一性和非空约束。性能调优从 EXPLAIN (ANALYZE, BUFFERS) 的证据开始，而不是盲目加索引。</span><span class="en-only"><b>Concept:</b> State what one row represents before choosing keys and constraints. Tune from EXPLAIN evidence rather than adding indexes blindly.</span></p>
+    <pre>CREATE TABLE orders (
+  order_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  customer_id BIGINT NOT NULL REFERENCES customers(customer_id),
+  created_at TIMESTAMPTZ NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending','paid','refunded')),
+  amount NUMERIC(12,2) NOT NULL CHECK (amount &gt;= 0)
+);
+
+CREATE INDEX orders_customer_time_idx
+  ON orders (customer_id, created_at DESC);
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT order_id, created_at, amount
+FROM orders
+WHERE customer_id = 42
+ORDER BY created_at DESC LIMIT 20;</pre>
+    <p><span class="zh-only"><b>练习：</b>用 3 个查询负载比较无索引、单列索引和复合索引；记录估算/实际行数、扫描方式、buffer reads 和写入成本。<br><b>验收：</b>业务规则有约束；索引顺序匹配过滤和排序；解释索引对写入和存储的代价。</span><span class="en-only"><b>Exercise:</b> Compare no index, a single-column index, and a composite index across three query workloads. Record estimated vs. actual rows, scan type, buffer reads, and write cost.<br><b>Review:</b> Encode business rules as constraints, align index order with filters and sorting, and explain storage/write trade-offs.</span></p>
+  </div></details>
+
+  <details><summary>SQL A5 · <span class="zh-only">事务、隔离、幂等与安全写入</span><span class="en-only">Transactions, isolation, idempotency</span></summary><div class="advanced-body">
+    <p><span class="zh-only"><b>概念：</b>事务让一组写入要么一起成功、要么一起回滚。理解唯一约束如何做幂等、重试如何避免重复副作用，并知道隔离级别影响哪些并发读取。</span><span class="en-only"><b>Concept:</b> A transaction makes a set of writes atomic. Use uniqueness for idempotency, make retries safe, and understand how isolation affects concurrent reads.</span></p>
+    <pre>BEGIN;
+INSERT INTO daily_metrics (metric_date, metric_name, metric_value)
+VALUES (:day, 'paid_revenue', :revenue)
+ON CONFLICT (metric_date, metric_name)
+DO UPDATE SET metric_value = EXCLUDED.metric_value;
+COMMIT;
+
+-- Python: bind values as parameters; never interpolate user input
+cur.execute(
+    "SELECT order_id, amount FROM orders WHERE customer_id = ?",
+    (customer_id,),
+)</pre>
+    <p><span class="zh-only"><b>练习：</b>模拟写入后崩溃并重跑；设计稳定 business key；检查回滚、唯一冲突、超时和重复请求。<br><b>验收：</b>重跑不重复；异常会回滚；敏感参数不进入 SQL 字符串或日志；重试边界明确。</span><span class="en-only"><b>Exercise:</b> Simulate a crash after writing and rerun. Design a stable business key; test rollback, uniqueness conflicts, timeouts, and duplicate requests.<br><b>Review:</b> Reruns create no duplicates, failures roll back, sensitive values stay out of SQL text/logs, and retries are bounded.</span></p>
+  </div></details>
+
+  <details><summary>Python P1 · <span class="zh-only">可维护模块、类型、异常和配置</span><span class="en-only">Maintainable modules, types, errors, and config</span></summary><div class="advanced-body">
+    <p><span class="zh-only"><b>概念：</b>将读取、校验、转换、写入分成有明确输入输出的函数。类型提示用于沟通契约；异常要保留上下文，配置和密钥不要硬编码。</span><span class="en-only"><b>Concept:</b> Split extract, validation, transformation, and load into functions with clear contracts. Type hints communicate expectations; preserve error context and keep secrets out of source code.</span></p>
+    <pre>from dataclasses import dataclass
+from pathlib import Path
+import csv
+
+@dataclass(frozen=True)
+class Order:
+    order_id: int
+    amount_cents: int
+
+def read_orders(path: Path) -&gt; list[Order]:
+    result: list[Order] = []
+    with path.open(newline='', encoding='utf-8') as f:
+        for row in csv.DictReader(f):
+            try:
+                result.append(Order(
+                    int(row['order_id']), round(float(row['amount']) * 100)
+                ))
+            except (KeyError, ValueError) as exc:
+                raise ValueError(f"Invalid order row: {row}") from exc
+    return result</pre>
+    <p><span class="zh-only"><b>练习：</b>增加字段校验、清晰错误和配置对象；把 CLI 参数解析与业务逻辑拆开。<br><b>验收：</b>函数可单测；异常有行号且保留根因；金额使用整数分或 Decimal。</span><span class="en-only"><b>Exercise:</b> Add field validation, actionable errors, and a config object; separate CLI parsing from business logic.<br><b>Review:</b> Functions are unit-testable, errors include row context and preserve causes, and money uses integer cents or Decimal.</span></p>
+  </div></details>
+
+  <details><summary>Python P2 · <span class="zh-only">pytest、边界测试与数据契约</span><span class="en-only">pytest, boundary tests, and data contracts</span></summary><div class="advanced-body">
+    <p><span class="zh-only"><b>概念：</b>测试正常路径，也要测试空输入、重复键、缺失值、非法类型、边界时间和失败回滚。数据契约把列名、类型、唯一性、范围写成可自动检查的规则。</span><span class="en-only"><b>Concept:</b> Test the happy path and empty input, duplicate keys, nulls, invalid types, time boundaries, and rollback. A data contract turns schema and quality expectations into executable checks.</span></p>
+    <pre>import pytest
+
+@pytest.mark.parametrize(
+    "raw, expected", [("12.34", 1234), ("0.00", 0), ("7.5", 750)]
+)
+def test_money_to_cents(raw, expected):
+    assert money_to_cents(raw) == expected
+
+def test_duplicate_order_id_is_rejected(tmp_path):
+    path = tmp_path / "orders.csv"
+    path.write_text(
+        "order_id,amount\\n1,2.00\\n1,3.00\\n", encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="duplicate"):
+        load_orders(path)</pre>
+    <p><span class="zh-only"><b>练习：</b>为 CSV → SQLite 管道写至少 12 个案例，覆盖有效输入、空文件、重复主键、负金额、坏日期和事务失败。<br><b>验收：</b>测试不依赖生产数据；错误可定位；每条业务规则至少有一个测试。</span><span class="en-only"><b>Exercise:</b> Write at least 12 cases for a CSV → SQLite pipeline, covering valid/empty input, duplicate keys, negative amounts, invalid dates, and transaction failure.<br><b>Review:</b> Tests use isolated data, failures are diagnosable, and every business rule has at least one test.</span></p>
+  </div></details>
+
+  <details><summary>Python P3 · <span class="zh-only">Pandas 清洗、连接、分组与性能</span><span class="en-only">Pandas cleaning, joins, grouping, performance</span></summary><div class="advanced-body">
+    <p><span class="zh-only"><b>概念：</b>先检查 shape、dtypes、重复键、缺失率，再做转换。merge 明确 cardinality；避免对每行调用 Python 函数，优先向量化并用基准测量。</span><span class="en-only"><b>Concept:</b> Inspect shape, dtypes, duplicate keys, and null rates before transforming. Declare merge cardinality, prefer vectorized operations, and measure performance.</span></p>
+    <pre>import pandas as pd
+
+orders = pd.read_csv("orders.csv", parse_dates=["order_date"])
+assert orders["order_id"].is_unique
+orders["amount"] = pd.to_numeric(orders["amount"], errors="raise")
+
+summary = (orders.loc[orders["status"].eq("paid")]
+    .assign(month=lambda d: d["order_date"].dt.to_period("M"))
+    .groupby("month", as_index=False)
+    .agg(revenue=("amount", "sum"), order_count=("order_id", "nunique")))
+
+report = summary.merge(calendar, on="month", how="left", validate="one_to_one")</pre>
+    <p><span class="zh-only"><b>练习：</b>检查输入/输出行数、唯一键和金额总额；对比 iterrows 与向量化性能并记录数据量和耗时。<br><b>验收：</b>merge 不意外扩行；类型正确；缺失月份/空值语义明确；总额与 SQL 对账。</span><span class="en-only"><b>Exercise:</b> Check input/output row counts, key uniqueness, and total amount. Benchmark iterrows against vectorized code and record data size and runtime.<br><b>Review:</b> Joins do not multiply rows unexpectedly, types are correct, missing-value rules are explicit, and totals reconcile with SQL.</span></p>
+  </div></details>
+
+  <details><summary>Python P4 · <span class="zh-only">API 分页、重试、日志与限流</span><span class="en-only">API pagination, retries, logging</span></summary><div class="advanced-body">
+    <p><span class="zh-only"><b>概念：</b>网络请求会超时、限流或返回暂时性错误。实现分页停止条件、超时、有限次数指数退避、状态码检查和结构化日志；不要无限重试。</span><span class="en-only"><b>Concept:</b> Requests can time out, be rate-limited, or fail transiently. Implement pagination, timeouts, bounded exponential backoff, status checks, and structured logs; never retry forever.</span></p>
+    <pre>import time
+import requests
+
+def fetch_page(url, params, max_attempts=4):
+    for attempt in range(max_attempts):
+        try:
+            response = requests.get(url, params=params, timeout=(3, 20))
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException:
+            if attempt == max_attempts - 1:
+                raise
+            time.sleep(min(2 ** attempt, 8))
+
+def fetch_all(url):
+    page, records = 1, []
+    while True:
+        payload = fetch_page(url, {"page": page})
+        records.extend(payload["items"])
+        if not payload.get("next_page"):
+            return records
+        page = payload["next_page"]</pre>
+    <p><span class="zh-only"><b>练习：</b>加入 429/Retry-After、请求 ID、脱敏日志和最大页数；用 mock 测试限流后成功、连续 500 和分页结束。<br><b>验收：</b>有连接/读取超时；重试有上限；分页能终止；密钥不入库。</span><span class="en-only"><b>Exercise:</b> Add 429/Retry-After handling, request IDs, redacted logs, and a page limit. Mock recovery after throttling, repeated 500 errors, and end-of-pagination.<br><b>Review:</b> Set connect/read timeouts, bound retries, guarantee pagination termination, and keep secrets out of source control.</span></p>
+  </div></details>
+
+  <details><summary><span class="zh-only">结业项目 · 可复现的分析数据产品</span><span class="en-only">Capstone: reproducible analytics product</span></summary><div class="advanced-body">
+    <p><span class="zh-only"><b>项目目标：</b>把 SQL 和 Python 放进一个可复现的项目：CSV/API → 校验 → SQLite/PostgreSQL → 指标查询 → 报告。不是只交 Notebook；需要命令行入口、测试、数据字典、README、结果和局限。</span><span class="en-only"><b>Project goal:</b> Deliver a reproducible SQL + Python product from CSV/API through validation, a database, metrics, and a report. A notebook alone is not the deliverable: include a CLI, tests, data dictionary, README, results, and limitations.</span></p>
+    <pre>python -m venv .venv
+python -m pip install -r requirements.txt
+python -m src.analytics --input data/orders.csv --db output/shop.db
+python -m pytest -q
+
+# Review checklist
+# 1. Define one-row grain and primary key
+# 2. Validate totals before and after loading
+# 3. Explain indexes with EXPLAIN ANALYZE
+# 4. Rerun safely with idempotent loads</pre>
+    <div class="deliverable"><span class="zh-only"><b>交付清单：</b>可运行源码、原始样例数据、schema.sql、analysis.sql、自动化测试、生成的数据库和报告、数据字典、指标定义、性能说明、局限性与 5 分钟项目讲解。按顺序完成“能运行 → 结果正确 → 异常可诊断 → 重跑安全 → 性能有证据”。<br><b>进阶挑战：</b>增加 CI、日志、增量更新、数据质量告警和可视化；每项改动都要有测试证据。</span><span class="en-only"><b>Deliverables:</b> Runnable source, sample data, schema.sql, analysis.sql, automated tests, generated database/report, data dictionary, metric definitions, performance notes, limitations, and a five-minute walkthrough. Progress from runnable → correct → diagnosable → safely repeatable → measured.<br><b>Stretch:</b> Add CI, logging, incremental updates, data-quality alerts, and visualizations; provide test evidence for each change.</span></div>
+    <p><a href="#" download="">下载完整项目源码 / Download the runnable project</a></p>
+  </div></details>
+</section></main>
 </div>
 
-<div class="card">
-<p>清理好的完整文件已在对话里提供下载（已去掉 file://、字体改 CDN）。</p>
-<p class="muted">After upload, open the HTML in Chrome / Edge / Firefox to use all 24 lessons.</p>
+<!-- Database Schema Modal -->
+<div class="modal-backdrop" id="schemaModal" onclick="if(event.target===this)closeModal('schemaModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong>🗄️ 练习用数据表结构 / Practice Database Tables</strong>
+      <button type="button" class="btn-ghost" onclick="closeModal('schemaModal')">✕</button>
+    </div>
+    <div class="modal-body" id="schemaBody"></div>
+  </div>
 </div>
-</body>
-</html>
+
+<!-- Bilingual Glossary Modal -->
+<div class="modal-backdrop" id="glossaryModal" onclick="if(event.target===this)closeModal('glossaryModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong>📖 SQL + Python 双语核心词汇表 / Bilingual Glossary</strong>
+      <button type="button" class="btn-ghost" onclick="closeModal('glossaryModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="text" id="glossarySearch" class="search-input" placeholder="搜索术语 / Search terms..." oninput="renderGlossary()">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>English</th>
+              <th>中文</th>
+              <th>说明 / Explanation</th>
+            </tr>
+          </thead>
+          <tbody id="glossaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. BUILT-IN CLEAN PRACTICE DATASETS
+// ============================================================================
+const DB = {
+  students: [
+    { id: 1, name: 'Alice', major: 'Computer Science', score: 92, city: 'Beijing', scholarship: 5000 },
+    { id: 2, name: 'Bob', major: 'Economics', score: 85, city: 'Shanghai', scholarship: 3000 },
+    { id: 3, name: 'Carol', major: 'Computer Science', score: 96, city: 'Shenzhen', scholarship: 8000 },
+    { id: 4, name: 'David', major: 'Statistics', score: 78, city: 'Beijing', scholarship: null },
+    { id: 5, name: 'Eva', major: 'Economics', score: 88, city: 'Hangzhou', scholarship: 4000 },
+    { id: 6, name: 'Frank', major: 'Statistics', score: 91, city: 'Shanghai', scholarship: 5000 }
+  ],
+  departments: [
+    { dept_id: 10, dept_name: 'Engineering', city: 'Shenzhen' },
+    { dept_id: 20, dept_name: 'Analytics', city: 'Shanghai' },
+    { dept_id: 30, dept_name: 'Research', city: 'Beijing' }
+  ],
+  employees: [
+    { emp_id: 101, name: 'Liam', dept_id: 10, salary: 18000, hire_year: 2022 },
+    { emp_id: 102, name: 'Mia', dept_id: 10, salary: 22000, hire_year: 2021 },
+    { emp_id: 103, name: 'Noah', dept_id: 20, salary: 16500, hire_year: 2023 },
+    { emp_id: 104, name: 'Olivia', dept_id: 20, salary: 24000, hire_year: 2020 },
+    { emp_id: 105, name: 'Ethan', dept_id: 30, salary: 21000, hire_year: 2021 },
+    { emp_id: 106, name: 'Sophia', dept_id: null, salary: 15000, hire_year: 2024 }
+  ],
+  orders: [
+    { order_id: 1, user_id: 'U1', cohort: '2026-01', order_date: '2026-01-10', amount: 120, status: 'paid' },
+    { order_id: 2, user_id: 'U1', cohort: '2026-01', order_date: '2026-02-14', amount: 200, status: 'paid' },
+    { order_id: 3, user_id: 'U1', cohort: '2026-01', order_date: '2026-03-05', amount: 180, status: 'paid' },
+    { order_id: 4, user_id: 'U2', cohort: '2026-01', order_date: '2026-01-22', amount: 90, status: 'paid' },
+    { order_id: 5, user_id: 'U2', cohort: '2026-01', order_date: '2026-01-29', amount: 300, status: 'refunded' },
+    { order_id: 6, user_id: 'U3', cohort: '2026-02', order_date: '2026-02-08', amount: 260, status: 'paid' },
+    { order_id: 7, user_id: 'U3', cohort: '2026-02', order_date: '2026-03-18', amount: 310, status: 'paid' },
+    { order_id: 8, user_id: 'U4', cohort: '2026-03', order_date: '2026-03-12', amount: 1500, status: 'paid' }
+  ]
+};
+
+// ============================================================================
+// 2. 6-STAGE, 24-LESSON UNIFIED STEP-BY-STEP CURRICULUM (ZERO -> MASTERY)
+// ============================================================================
+const STAGES = [
+  { id: 1, zh: '第 1 阶段：零基础入门', en: 'Stage 1: Absolute Basics' },
+  { id: 2, zh: '第 2 阶段：条件判断与数据排序', en: 'Stage 2: Logic, Filtering & Sorting' },
+  { id: 3, zh: '第 3 阶段：数据结构与分组统计', en: 'Stage 3: Data Containers & Aggregation' },
+  { id: 4, zh: '第 4 阶段：函数封装与多表连接', en: 'Stage 4: Functions & Multi-Table Joins' },
+  { id: 5, zh: '第 5 阶段：高阶分析与统计建模', en: 'Stage 5: Advanced Analytics & Modeling' },
+  { id: 6, zh: '第 6 阶段：双栈工程与综合实战', en: 'Stage 6: Full-Stack Integration & Capstones' }
+];
+
+const LESSONS = [
+  // STAGE 1: ABSOLUTE BASICS
+  {
+    id: '1.1', stage: 1, lang: 'PY',
+    zhTitle: 'Python 第一步：变量、数字与 print() 输出',
+    enTitle: 'Python First Steps: Variables, Numbers & print()',
+    zhDesc: '欢迎来到编程世界！在 Python 中，“变量”就像一个贴了标签的储物盒，用来存放数据。用等号 = 把值放进变量里，用 print() 把结果显示在屏幕上。不需要任何复杂配置，现在就开始写你的第一行代码。',
+    enDesc: 'Welcome! In Python, a variable is like a labeled box that stores data. Use = to assign a value to a variable, and print() to display results on screen.',
+    example: `price = 25
+quantity = 4
+total = price * quantity
+print("Total cost:", total)`,
+    tipZh: '变量名区分大小写（age 和 Age 是两个不同的变量），建议用小写字母和下划线命名，例如 user_score。',
+    tipEn: 'Variable names are case-sensitive. Use lowercase letters and underscores like user_score for clarity.',
+    challengeZh: '创建两个变量 a = 15 和 b = 27，计算它们的和存入变量 result，并用 print(result) 打印出来（屏幕输出应包含 42）。',
+    challengeEn: 'Create variables a = 15 and b = 27, store their sum in result, and print(result) (output must include 42).',
+    starterCode: `a = 15
+b = 27
+# 在下方计算 a + b 并打印 / Compute a + b and print below
+result = a + b
+print(result)`,
+    solutionCode: `a = 15
+b = 27
+result = a + b
+print(result)`,
+    hintZh: '写 result = a + b，然后下一行写 print(result)。',
+    hintEn: 'Write result = a + b followed by print(result).',
+    validate: (res) => res.text && res.text.includes('42')
+  },
+  {
+    id: '1.2', stage: 1, lang: 'SQL',
+    zhTitle: 'SQL 第一步：认识数据表与 SELECT 查询',
+    enTitle: 'SQL First Steps: Tables & Basic SELECT',
+    zhDesc: '如果说 Python 是计算器，SQL 就是向 Excel 表格提问的语言。数据库里的每张“表（Table）”都有行（记录）和列（字段）。最基础的句式是：SELECT 列名 FROM 表名；如果要查看所有列，可以用星号 * 代替。',
+    enDesc: 'SQL is the language for asking questions to structured tables. Every table has rows and columns. The core pattern is SELECT columns FROM table_name; use * to select all columns.',
+    example: `-- 查询 students 表中所有学生的姓名和分数
+SELECT name, score
+FROM students;`,
+    tipZh: 'SQL 关键字（如 SELECT、FROM）习惯大写以方便阅读，每条 SQL 语句结尾建议加上分号 ;。',
+    tipEn: 'Capitalizing SQL keywords like SELECT and FROM improves readability. End statements with a semicolon ;.',
+    challengeZh: '从 students 表中查询所有学生的 name（姓名）、major（专业）和 score（分数）这三列。',
+    challengeEn: 'Query the name, major, and score columns for all rows in the students table.',
+    starterCode: `SELECT name, major, score
+FROM students;`,
+    solutionCode: `SELECT name, major, score
+FROM students;`,
+    hintZh: '列名之间用英文逗号隔开：SELECT name, major, score FROM students;',
+    hintEn: 'Separate column names with commas: SELECT name, major, score FROM students;',
+    validate: (res) => res.rows && res.rows.length === 6 && 'major' in res.rows[0]
+  },
+  {
+    id: '1.3', stage: 1, lang: 'PY',
+    zhTitle: 'Python 字符串拼接与 f-string 格式化',
+    enTitle: 'Python Strings & f-string Formatting',
+    zhDesc: '除了数字，我们经常处理文本（字符串，用引号括起来，如 "Alice"）。在字符串前加一个字母 f（称为 f-string），就可以用花括号 {变量名} 直接把变量嵌入句子中，非常直观。',
+    enDesc: 'Text values are called strings (wrapped in quotes like "Alice"). Prefixing a string with f (an f-string) lets you embed variables directly inside {curly_braces}.',
+    example: `student = "Alice"
+score = 92
+print(f"{student} scored {score} points!")`,
+    tipZh: '想保留两位小数时，可以在 f-string 里写 {rate:.2f}，例如 0.8567 会自动显示为 0.86。',
+    tipEn: 'Format decimals inside f-strings using {rate:.2f} to display two decimal places cleanly.',
+    challengeZh: '已知变量 name = "Carol" 和 score = 96，使用 print() 打印出一句话，结果中必须包含 Carol 和 96。',
+    challengeEn: 'Given name = "Carol" and score = 96, print a message containing both Carol and 96.',
+    starterCode: 
+`name = "Carol"
+score = 96
+print(f"Student {name} got {score}")`,
+    solutionCode: 
+`name = "Carol"
+score = 96
+print(f"Student {name} got {score}")`,
+    hintZh: '使用 print(f"Student {name} got {score}") 即可。',
+    hintEn: 'Use print(f"Student {name} got {score}").',
+    validate: (res) => res.text && res.text.includes('Carol') && res.text.includes('96')
+  },
+  {
+    id: '1.4', stage: 1, lang: 'SQL',
+    zhTitle: 'SQL 条件筛选：WHERE 与比较运算符',
+    enTitle: 'SQL Filtering with WHERE & Comparison Operators',
+    zhDesc: '现实中我们很少需要整张表的所有数据，而是只挑出符合条件的行。使用 WHERE 子句可以按条件过滤数据，支持 =（等于）、>（大于）、>=（大于等于）、<（小于）、!=（不等于）以及 AND / OR 组合。',
+    enDesc: 'Use the WHERE clause to filter rows matching specific criteria with =, >, >=, <, <=, !=, combined with AND / OR.',
+    example: `SELECT name, major, score
+FROM students
+WHERE score >= 90 AND major = 'Computer Science';`,
+    tipZh: '在 SQL 中，文本值（如 \'Beijing\'）必须用单引号括起来，而数字（如 90）不需要引号。',
+    tipEn: 'Wrap text literals in single quotes (\'Beijing\'), while numbers (90) remain unquoted.',
+    challengeZh: '从 students 表中查询分数（score）大于等于 90 的所有学生（输出 name, score）。',
+    challengeEn: 'Query name and score from students where score is greater than or equal to 90.',
+    starterCode: `SELECT name, score
+FROM students
+WHERE score >= 90;`,
+    solutionCode: `SELECT name, score
+FROM students
+WHERE score >= 90;`,
+    hintZh: '在 FROM students 后面加上 WHERE score >= 90;',
+    hintEn: 'Add WHERE score >= 90; after FROM students.',
+    validate: (res) => res.rows && res.rows.length === 3 && res.rows.every(r => r.score >= 90)
+  },
+
+  // STAGE 2: LOGIC & SORTING
+  {
+    id: '2.1', stage: 2, lang: 'PY',
+    zhTitle: 'Python 条件判断：if / elif / else',
+    enTitle: 'Python Conditionals: if / elif / else',
+    zhDesc: '程序需要根据不同情况做出不同决策。Python 使用 if（如果）、elif（否则如果）和 else（否则）进行分支判断。注意：冒号 : 后面的代码必须缩进 4 个空格，Python 靠缩进来识别代码块。',
+    enDesc: 'Programs make decisions using if, elif (else if), and else. Code inside each branch must be indented by 4 spaces after the colon :.',
+    example: `score = 86
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+else:
+    grade = "C"
+print("Grade:", grade)`,
+    tipZh: '判断两个值是否相等要用双等号 ==，单等号 = 是赋值操作，新手最容易混淆这两者。',
+    tipEn: 'Use double equals == to test equality; single = assigns a value.',
+    challengeZh: '当 score = 95 时，编写 if/else 判断：如果 score >= 90 打印 "Pass with Honors"，否则打印 "Pass"。',
+    challengeEn: 'With score = 95, print "Pass with Honors" if score >= 90 else print "Pass".',
+    starterCode: `score = 95
+if score >= 90:
+    print("Pass with Honors")
+else:
+    print("Pass")`,
+    solutionCode: `score = 95
+if score >= 90:
+    print("Pass with Honors")
+else:
+    print("Pass")`,
+    hintZh: '确保 print 语句前面有 4 个空格缩进。',
+    hintEn: 'Ensure print statements are indented by 4 spaces.',
+    validate: (res) => res.text && res.text.includes('Pass with Honors')
+  },
+  {
+    id: '2.2', stage: 2, lang: 'SQL',
+    zhTitle: 'SQL 排序、限制条数与去重 (ORDER BY / LIMIT / DISTINCT)',
+    enTitle: 'SQL Sorting, Limiting & Deduplication',
+    zhDesc: '查出数据后，通常需要按大小排队或看前几名。ORDER BY 列名 DESC 表示降序（从高到低），ASC 表示升序（从低到高）；LIMIT n 只取前 n 行；SELECT DISTINCT 列名 可以去掉重复值。',
+    enDesc: 'Use ORDER BY col DESC (highest first) or ASC (lowest first) to sort, LIMIT n to cap rows returned, and SELECT DISTINCT to remove duplicates.',
+    example: `SELECT name, score
+FROM students
+ORDER BY score DESC
+LIMIT 3;`,
+    tipZh: 'ORDER BY 永远写在 WHERE 过滤之后，LIMIT 写在整条 SQL 语句的最后面。',
+    tipEn: 'ORDER BY always comes after WHERE, and LIMIT goes at the very end of the query.',
+    challengeZh: '查询 students 表中成绩最高的 2 名学生（输出 name, score），按 score 降序排列。',
+    challengeEn: 'Query the top 2 highest-scoring students (name, score) ordered by score descending.',
+    starterCode: `SELECT name, score
+FROM students
+ORDER BY score DESC
+LIMIT 2;`,
+    solutionCode: `SELECT name, score
+FROM students
+ORDER BY score DESC
+LIMIT 2;`,
+    hintZh: '使用 ORDER BY score DESC LIMIT 2;',
+    hintEn: 'Use ORDER BY score DESC LIMIT 2;',
+    validate: (res) => res.rows && res.rows.length === 2 && res.rows[0].name === 'Carol'
+  },
+  {
+    id: '2.3', stage: 2, lang: 'PY',
+    zhTitle: 'Python 循环入门：for 循环与累加器',
+    enTitle: 'Python Loops: for Loops & Accumulators',
+    zhDesc: '计算机最擅长的就是重复劳动。for 循环可以自动遍历一组数字或列表中的每一个元素。配合一个初始为 0 的“累加器变量”，就能轻松完成批量求和与计数。',
+    enDesc: 'A for loop iterates automatically over every item in a sequence. Combined with an accumulator variable starting at 0, you can sum or count thousands of items effortlessly.',
+    example: `scores = [80, 90, 85, 95]
+total = 0
+for s in scores:
+    total = total + s
+print("Total:", total)`,
+    tipZh: 'range(1, 6) 会生成 1, 2, 3, 4, 5（包含开头 1，不包含结尾 6，即“左闭右开”规则）。',
+    tipEn: 'range(1, 6) yields 1, 2, 3, 4, 5—inclusive of start, exclusive of stop.',
+    challengeZh: '使用 for 循环计算列表 [10, 20, 30, 40] 中所有数字的总和并打印（输出应包含 100）。',
+    challengeEn: 'Use a for loop to compute the sum of [10, 20, 30, 40] and print it (must include 100).',
+    starterCode: 
+`nums = [10, 20, 30, 40]
+total = 0
+for n in nums:
+    total += n
+print("Sum:", total)`,
+    solutionCode: 
+`nums = [10, 20, 30, 40]
+total = 0
+for n in nums:
+    total += n
+print("Sum:", total)`,
+    hintZh: '在循环内写 total += n（等价于 total = total + n）。',
+    hintEn: 'Inside the loop, write total += n.',
+    validate: (res) => res.text && res.text.includes('100')
+  },
+  {
+    id: '2.4', stage: 2, lang: 'SQL',
+    zhTitle: 'SQL 多值匹配 (IN)、模糊搜索 (LIKE) 与空值 (IS NULL)',
+    enTitle: 'SQL IN, LIKE Pattern Matching & IS NULL',
+    zhDesc: '筛选多个城市时用 city IN (\'Beijing\', \'Shanghai\') 比写一堆 OR 更简洁；模糊匹配文本用 LIKE \'A%\'（% 代表任意字符）；而判断数据是否缺失（空值），必须用 IS NULL 或 IS NOT NULL。',
+    enDesc: 'Use IN (\'A\', \'B\') for multiple values, LIKE \'A%\' for wildcard text matching, and IS NULL / IS NOT NULL to check for missing values.',
+    example: `SELECT name, city, scholarship
+FROM students
+WHERE city IN ('Beijing', 'Shanghai')
+  AND scholarship IS NOT NULL;`,
+    tipZh: '初学者常犯的错误是写 WHERE scholarship = NULL，这在 SQL 中永远查不到结果，必须写 IS NULL。',
+    tipEn: 'Never write = NULL in SQL; always use IS NULL or IS NOT NULL.',
+    challengeZh: '从 students 表中找出没有获得奖学金（scholarship 为 NULL）的学生（输出 name, major）。',
+    challengeEn: 'Find students without a scholarship (scholarship IS NULL) from students, outputting name and major.',
+    starterCode: `SELECT name, major
+FROM students
+WHERE scholarship IS NULL;`,
+    solutionCode: `SELECT name, major
+FROM students
+WHERE scholarship IS NULL;`,
+    hintZh: '条件为 WHERE scholarship IS NULL;',
+    hintEn: 'Filter with WHERE scholarship IS NULL;',
+    validate: (res) => res.rows && res.rows.length === 1 && res.rows[0].name === 'David'
+  },
+
+  // STAGE 3: CONTAINERS & AGGREGATION
+  {
+    id: '3.1', stage: 3, lang: 'PY',
+    zhTitle: 'Python 列表 (List) 与列表推导式',
+    enTitle: 'Python Lists & List Comprehensions',
+    zhDesc: '列表（List）用方括号 [...] 表示，可以按顺序存放任意多个元素。除了常规的 for 循环，Python 还提供了一种极其优雅的快捷写法叫“列表推导式”：[表达式 for 元素 in 列表 if 条件]，一行代码就能完成过滤和转换。',
+    enDesc: 'Lists [...] store ordered collections. List comprehensions [expr for x in items if cond] let you filter and transform lists cleanly in a single readable line.',
+    example: `scores = [72, 88, 95, 64, 91]
+# 筛选出 85 分以上的成绩
+high_scores = [s for s in scores if s >= 85]
+print("High scores:", high_scores)`,
+    tipZh: '内置函数 len(list) 可看列表长度，sum(list) 可直接求和，max(list) 可找最大值。',
+    tipEn: 'Built-ins len(list), sum(list), and max(list) work directly on numeric lists.',
+    challengeZh: '使用列表推导式从 [12, 25, 8, 30, 19] 中筛选出大于 15 的数字组成新列表，并打印出来（应包含 25 和 30）。',
+    challengeEn: 'Use a list comprehension to filter numbers > 15 from [12, 25, 8, 30, 19] and print the result.',
+    starterCode: 
+`nums = [12, 25, 8, 30, 19]
+filtered = [x for x in nums if x > 15]
+print(filtered)`,
+    solutionCode: 
+`nums = [12, 25, 8, 30, 19]
+filtered = [x for x in nums if x > 15]
+print(filtered)`,
+    hintZh: '写法为 [x for x in nums if x > 15]。',
+    hintEn: 'Write [x for x in nums if x > 15].',
+    validate: (res) => res.text && res.text.includes('25') && res.text.includes('30') && !res.text.includes('12')
+  },
+  {
+    id: '3.2', stage: 3, lang: 'SQL',
+    zhTitle: 'SQL 聚合函数：COUNT, SUM, AVG, MIN / MAX',
+    enTitle: 'SQL Aggregate Functions: COUNT, SUM, AVG, MIN / MAX',
+    zhDesc: '当你需要对整张表做汇总统计时，SQL 提供了五大聚合函数：COUNT(*) 数行数、SUM(列) 求总和、AVG(列) 算平均数、MIN/MAX(列) 找最小和最大值。用 AS 可以给计算结果起一个好听的列别名。',
+    enDesc: 'Aggregate functions summarize multiple rows into a single metric: COUNT(*), SUM(), AVG(), MIN(), and MAX(). Use AS to name the output column.',
+    example: `SELECT
+  COUNT(*) AS student_count,
+  ROUND(AVG(score), 1) AS avg_score,
+  MAX(score) AS top_score
+FROM students;`,
+    tipZh: 'AVG(col) 和 COUNT(col) 会自动跳过 NULL 空值，而 COUNT(*) 会统计所有行（包含含空值的行）。',
+    tipEn: 'AVG(col) and COUNT(col) ignore NULL values, whereas COUNT(*) counts every row.',
+    challengeZh: '统计 orders 表中 status = \'paid\' 的已支付订单总数量（order_cnt）与总金额（total_amount）。',
+    challengeEn: 'Compute order_cnt and total_amount for orders where status = \'paid\'.',
+    starterCode: `SELECT
+  COUNT(*) AS order_cnt,
+  SUM(amount) AS total_amount
+FROM orders
+WHERE status = 'paid';`,
+    solutionCode: `SELECT
+  COUNT(*) AS order_cnt,
+  SUM(amount) AS total_amount
+FROM orders
+WHERE status = 'paid';`,
+    hintZh: '使用 COUNT(*) AS order_cnt, SUM(amount) AS total_amount 并加上 WHERE status = \'paid\'。',
+    hintEn: 'Use COUNT(*) AS order_cnt, SUM(amount) AS total_amount with WHERE status = \'paid\'.',
+    validate: (res) => res.rows && res.rows.length === 1 && res.rows[0].order_cnt === 7
+  },
+  {
+    id: '3.3', stage: 3, lang: 'PY',
+    zhTitle: 'Python 字典 (Dict) 与集合 (Set) 高速查找',
+    enTitle: 'Python Dictionaries (Dict) & Sets for Fast Lookup',
+    zhDesc: '字典（Dict）用花括号 {"键": 值} 存储成对的映射关系，就像查英汉词典一样通过“键”瞬间找到“值”；集合（Set）用 set(...) 创建，自动去掉所有重复元素，非常适合做去重统计。',
+    enDesc: 'Dictionaries {"key": value} store key-value pairs for instant lookup. Sets set(...) automatically deduplicate elements.',
+    example: `student_scores = {"Alice": 92, "Bob": 85, "Carol": 96}
+print("Carol's score:", student_scores["Carol"])
+
+cities = ["Beijing", "Shanghai", "Beijing", "Shenzhen"]
+print("Unique cities:", len(set(cities)))`,
+    tipZh: '访问字典时，用 d.get("key", 0) 比直接写 d["key"] 更安全，因为键不存在时不会报错崩溃。',
+    tipEn: 'Use d.get("key", 0) instead of d["key"] to safely return a default value when a key is missing.',
+    challengeZh: '利用 set() 统计列表 ["U1", "U2", "U1", "U3", "U2", "U1"] 中有多少个不重复的用户 ID，并打印数量（应输出 3）。',
+    challengeEn: 'Use set() to count unique user IDs in ["U1", "U2", "U1", "U3", "U2", "U1"] and print the count (3).',
+    starterCode: `users = ["U1", "U2", "U1", "U3", "U2", "U1"]
+unique_count = len(set(users))
+print("Unique users:", unique_count)`,
+    solutionCode: `users = ["U1", "U2", "U1", "U3", "U2", "U1"]
+unique_count = len(set(users))
+print("Unique users:", unique_count)`,
+    hintZh: '先用 set(users) 去重，再用 len(...) 统计个数。',
+    hintEn: 'Wrap users in set(users) and pass it to len(...).',
+    validate: (res) => res.text && res.text.includes('3')
+  },
+  {
+    id: '3.4', stage: 3, lang: 'SQL',
+    zhTitle: 'SQL 分组统计：GROUP BY 与 HAVING 过滤',
+    enTitle: 'SQL Grouping with GROUP BY & HAVING',
+    zhDesc: '想知道“每个专业有几名学生、平均分是多少”，就需要先按 major 分组（GROUP BY），再对每组分别聚合。如果要对分组后的统计结果再做筛选（例如只保留平均分 > 88 的专业），则使用 HAVING 子句。',
+    enDesc: 'GROUP BY splits rows into buckets (e.g., per major) before aggregating. Use HAVING to filter groups based on aggregated results.',
+    example: `SELECT major,
+  COUNT(*) AS cnt,
+  ROUND(AVG(score), 1) AS avg_score
+FROM students
+GROUP BY major
+HAVING avg_score >= 88;`,
+    tipZh: '口诀：WHERE 在分组前过滤原始行，HAVING 在分组后过滤统计结果；SELECT 中出现的非聚合列必须写在 GROUP BY 中。',
+    tipEn: 'WHERE filters raw rows before grouping; HAVING filters aggregated groups afterward.',
+    challengeZh: '按 major 分组统计 students 表中每个专业的学生人数（cnt）与平均分（avg_score，保留 1 位小数），按 avg_score 降序排列。',
+    challengeEn: 'Group students by major to compute cnt and ROUND(AVG(score), 1) AS avg_score, ordered by avg_score descending.',
+    starterCode: `SELECT major,
+  COUNT(*) AS cnt,
+  ROUND(AVG(score), 1) AS avg_score
+FROM students
+GROUP BY major
+ORDER BY avg_score DESC;`,
+    solutionCode: `SELECT major,
+  COUNT(*) AS cnt,
+  ROUND(AVG(score), 1) AS avg_score
+FROM students
+GROUP BY major
+ORDER BY avg_score DESC;`,
+    hintZh: '使用 GROUP BY major 并搭配 ORDER BY avg_score DESC。',
+    hintEn: 'Group by major and order by avg_score DESC.',
+    validate: (res) => res.rows && res.rows.length === 3 && res.rows[0].major === 'Computer Science'
+  },
+
+  // STAGE 4: FUNCTIONS & JOINS
+  {
+    id: '4.1', stage: 4, lang: 'PY',
+    zhTitle: 'Python 函数封装与代码复用 (def)',
+    enTitle: 'Writing Reusable Functions in Python (def)',
+    zhDesc: '当同一段计算逻辑需要在多处使用时，用 def 关键字把它封装成一个“函数”。函数接收输入参数，经过内部处理后用 return 返回结果，让代码像搭积木一样清晰整洁。',
+    enDesc: 'Wrap reusable logic into functions with def. Functions accept parameters, process data, and send back output with return.',
+    example: `def calc_discount(price, rate=0.8):
+    return round(price * rate, 2)
+
+print(calc_discount(200))
+print(calc_discount(200, 0.5))`,
+    tipZh: '函数内部尽量只依赖传入的参数，不随意修改外部变量，这样的“纯函数”最不容易出 Bug。',
+    tipEn: 'Keep functions self-contained by relying on parameters and return values rather than modifying external state.',
+    challengeZh: '定义一个函数 mean(nums)，接收一个数字列表并返回它的平均值（sum(nums) / len(nums)）。调用 mean([10, 20, 30, 40]) 并打印结果（应输出 25）。',
+    challengeEn: 'Define a function mean(nums) returning sum(nums) / len(nums), then call mean([10, 20, 30, 40]) and print it (25).',
+    starterCode: `def mean(nums):
+    return sum(nums) / len(nums)
+
+print("Mean:", mean([10, 20, 30, 40]))`,
+    solutionCode: `def mean(nums):
+    return sum(nums) / len(nums)
+
+print("Mean:", mean([10, 20, 30, 40]))`,
+    hintZh: '在函数体内部缩进 4 格写 return sum(nums) / len(nums)。',
+    hintEn: 'Indent 4 spaces inside def mean(nums): and write return sum(nums) / len(nums).',
+    validate: (res) => res.text && res.text.includes('25')
+  },
+  {
+    id: '4.2', stage: 4, lang: 'SQL',
+    zhTitle: 'SQL 多表连接：INNER JOIN 与 LEFT JOIN',
+    enTitle: 'Combining Tables with INNER JOIN & LEFT JOIN',
+    zhDesc: '实际业务中数据往往分散在多张表里（比如员工表和部门表）。通过 JOIN ... ON 关联两张表的共同编号（dept_id），就能把它们拼在一起。INNER JOIN 只保留两边都匹配的行；LEFT JOIN 会保留左表的全部行（即使右表没匹配到，也会用 NULL 补齐）。',
+    enDesc: 'JOIN combines rows from two tables using a shared key (dept_id). INNER JOIN keeps matching rows only; LEFT JOIN preserves all rows from the left table.',
+    example: `SELECT e.name, e.salary, d.dept_name
+FROM employees e
+LEFT JOIN departments d
+  ON e.dept_id = d.dept_id;`,
+    tipZh: '注意 employees 表里 Sophia 的 dept_id 是 NULL：用 INNER JOIN 她会消失，用 LEFT JOIN 她会被完整保留。',
+    tipEn: 'Notice Sophia has dept_id = NULL: INNER JOIN drops her row, whereas LEFT JOIN preserves her with NULL department fields.',
+    challengeZh: '使用 LEFT JOIN 关联 employees (e) 和 departments (d)，查询所有 6 位员工的 name、salary 以及所属部门名称 dept_name。',
+    challengeEn: 'Use LEFT JOIN between employees (e) and departments (d) to list name, salary, and dept_name for all 6 employees.',
+    starterCode: `SELECT e.name, e.salary, d.dept_name
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.dept_id;`,
+    solutionCode: `SELECT e.name, e.salary, d.dept_name
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.dept_id;`,
+    hintZh: '连接条件写 ON e.dept_id = d.dept_id，确保使用 LEFT JOIN。',
+    hintEn: 'Use LEFT JOIN departments d ON e.dept_id = d.dept_id.',
+    validate: (res) => res.rows && res.rows.length === 6 && res.rows.some(r => r.name === 'Sophia')
+  },
+  {
+    id: '4.3', stage: 4, lang: 'PY',
+    zhTitle: 'Python 数据清洗与异常容错 (try / except)',
+    enTitle: 'Data Cleaning & Error Handling (try / except)',
+    zhDesc: '真实世界的数据经常包含脏数据（比如价格列里混入了 "N/A" 字符串或 None 空值）。直接转换会报错中断程序；学会先过滤空值，并用 try ... except 捕获转换异常，才能写出稳健的清洗脚本。',
+    enDesc: 'Real-world data often contains dirty values like "N/A" or None. Filter missing entries and wrap conversions in try / except blocks so pipelines never crash unexpectedly.',
+    example: `raw = ["120", "N/A", "85", None, "200"]
+clean = []
+for item in raw:
+    if item is not None:
+        try:
+            clean.append(float(item))
+        except ValueError:
+            pass
+print("Clean numbers:", clean)`,
+    tipZh: '数据清洗遵循“先检查、再转换、后统计”三步走，避免脏数据污染后续计算。',
+    tipEn: 'Follow a 3-step cleaning rhythm: validate -> convert -> aggregate.',
+    challengeZh: '编写清洗逻辑，跳过列表 [100, None, 250, None, 150] 中的 None 值，计算有效数字的总和并打印（应输出 500）。',
+    challengeEn: 'Filter out None values from [100, None, 250, None, 150], compute the sum of valid numbers, and print it (500).',
+    starterCode: `raw_values = [100, None, 250, None, 150]
+valid = [x for x in raw_values if x is not None]
+print("Valid Sum:", sum(valid))`,
+    solutionCode: `raw_values = [100, None, 250, None, 150]
+valid = [x for x in raw_values if x is not None]
+print("Valid Sum:", sum(valid))`,
+    hintZh: '使用列表推导式 [x for x in raw_values if x is not None] 即可过滤掉 None。',
+    hintEn: 'Use [x for x in raw_values if x is not None] to filter out missing items.',
+    validate: (res) => res.text && res.text.includes('500')
+  },
+  {
+    id: '4.4', stage: 4, lang: 'SQL',
+    zhTitle: 'SQL 条件分支：CASE WHEN 数据打标与分箱',
+    enTitle: 'Conditional Logic with CASE WHEN',
+    zhDesc: 'CASE WHEN 相当于 SQL 里的 if / elif / else，常用于把连续数值划分为等级标签（例如把员工薪资分为高薪和标准两档），或者在统计时按条件计数。',
+    enDesc: 'CASE WHEN acts like if / elif / else inside SQL, letting you bucket numeric values into clean categorical tiers.',
+    example: `SELECT name, score,
+  CASE
+    WHEN score >= 90 THEN 'Excellent'
+    WHEN score >= 80 THEN 'Good'
+    ELSE 'Average'
+  END AS level
+FROM students;`,
+    tipZh: 'CASE WHEN 按从上到下的顺序匹配，一旦满足某个 WHEN 条件就会立即返回结果；记得最后加上 END。',
+    tipEn: 'CASE WHEN evaluates branches top-to-bottom and stops at the first match; always close with END.',
+    challengeZh: '查询 employees 表中的 name 和 salary，新增一列 level：如果 salary >= 20000 标记为 \'Senior\'，否则标记为 \'Standard\'。',
+    challengeEn: 'Query name and salary from employees with a level column: \'Senior\' if salary >= 20000 else \'Standard\'.',
+    starterCode: `SELECT name, salary,
+  CASE
+    WHEN salary >= 20000 THEN 'Senior'
+    ELSE 'Standard'
+  END AS level
+FROM employees;`,
+    solutionCode: `SELECT name, salary,
+  CASE
+    WHEN salary >= 20000 THEN 'Senior'
+    ELSE 'Standard'
+  END AS level
+FROM employees;`,
+    hintZh: '使用 CASE WHEN salary >= 20000 THEN \'Senior\' ELSE \'Standard\' END AS level。',
+    hintEn: 'Use CASE WHEN salary >= 20000 THEN \'Senior\' ELSE \'Standard\' END AS level.',
+    validate: (res) => res.rows && res.rows.length === 6 && res.rows.some(r => r.level === 'Senior')
+  },
+
+  // STAGE 5: ADVANCED ANALYTICS & MODELING
+  {
+    id: '5.1', stage: 5, lang: 'SQL',
+    zhTitle: 'SQL 公用表表达式：WITH (CTE) 拆解复杂查询',
+    enTitle: 'Modular Queries with WITH (CTE)',
+    zhDesc: '当分析需求变复杂时，把所有逻辑塞进一条长查询会非常难读。使用 WITH 临时表名 AS (...) 可以像写文章分段落一样，先把第一步清洗好，再在后面的主查询里直接引用，逻辑清晰十倍。',
+    enDesc: 'CTEs (WITH name AS (...)) break complex multi-step queries into clean, readable building blocks.',
+    example: `WITH paid_orders AS (
+  SELECT user_id, amount
+  FROM orders
+  WHERE status = 'paid'
+)
+SELECT user_id, SUM(amount) AS total_spent
+FROM paid_orders
+GROUP BY user_id;`,
+    tipZh: '在复杂数据分析中，养成“先用 CTE 过滤脏数据，再做分组聚合”的习惯，能大幅减少出错率。',
+    tipEn: 'Filtering dirty records in a preliminary CTE before grouping prevents subtle aggregation bugs.',
+    challengeZh: '使用 WITH 定义名为 paid_orders 的 CTE（筛选 orders 表中 status = \'paid\' 的订单），然后按 user_id 统计每个用户的消费总额（total_spent），按 total_spent 降序排列。',
+    challengeEn: 'Define a CTE paid_orders for status = \'paid\' orders, then aggregate total_spent per user_id ordered descending.',
+    starterCode: `WITH paid_orders AS (
+  SELECT user_id, amount
+  FROM orders
+  WHERE status = 'paid'
+)
+SELECT user_id, SUM(amount) AS total_spent
+FROM paid_orders
+GROUP BY user_id
+ORDER BY total_spent DESC;`,
+    solutionCode: `WITH paid_orders AS (
+  SELECT user_id, amount
+  FROM orders
+  WHERE status = 'paid'
+)
+SELECT user_id, SUM(amount) AS total_spent
+FROM paid_orders
+GROUP BY user_id
+ORDER BY total_spent DESC;`,
+    hintZh: '在主查询中使用 GROUP BY user_id ORDER BY total_spent DESC。',
+    hintEn: 'In the main SELECT, group by user_id and order by total_spent DESC.',
+    validate: (res) => res.rows && res.rows.length === 4 && res.rows[0].user_id === 'U4'
+  },
+  {
+    id: '5.2', stage: 5, lang: 'SQL',
+    zhTitle: 'SQL 窗口函数：ROW_NUMBER 分组排名',
+    enTitle: 'Window Functions: Partition Ranking with ROW_NUMBER',
+    zhDesc: 'GROUP BY 会把多行合并成一行，而窗口函数 OVER (PARTITION BY 分组列 ORDER BY 排序列) 可以在保留每一行明细的同时，算出每行在各自小组内的排名！这是进阶 SQL 最核心的技能。',
+    enDesc: 'Unlike GROUP BY, window functions OVER (PARTITION BY ... ORDER BY ...) compute rankings within each group while keeping every individual row intact.',
+    example: `SELECT name, major, score,
+  ROW_NUMBER() OVER (PARTITION BY major ORDER BY score DESC) AS major_rank
+FROM students;`,
+    tipZh: 'PARTITION BY 决定“按什么分组”，ORDER BY 决定“在组内按什么顺序排名”。',
+    tipEn: 'PARTITION BY defines the group boundary; ORDER BY defines the ranking sequence inside each group.',
+    challengeZh: '查询 students 表中每位学生的 name, major, score，并使用窗口函数计算他们在各自专业（major）内的成绩排名（major_rank，按 score 降序）。',
+    challengeEn: 'Query name, major, score from students with ROW_NUMBER() partitioned by major and ordered by score descending as major_rank.',
+    starterCode: `SELECT name, major, score,
+  ROW_NUMBER() OVER (PARTITION BY major ORDER BY score DESC) AS major_rank
+FROM students
+ORDER BY major, major_rank;`,
+    solutionCode: `SELECT name, major, score,
+  ROW_NUMBER() OVER (PARTITION BY major ORDER BY score DESC) AS major_rank
+FROM students
+ORDER BY major, major_rank;`,
+    hintZh: '使用 ROW_NUMBER() OVER (PARTITION BY major ORDER BY score DESC) AS major_rank。',
+    hintEn: 'Use ROW_NUMBER() OVER (PARTITION BY major ORDER BY score DESC) AS major_rank.',
+    validate: (res) => res.rows && res.rows.length === 6 && res.rows[0].major_rank === 1
+  },
+  {
+    id: '5.3', stage: 5, lang: 'SQL',
+    zhTitle: 'SQL 时序偏移：LAG 函数计算前后变化',
+    enTitle: 'Time-Series Analysis with LAG()',
+    zhDesc: '分析时间序列或用户连续下单行为时，LAG(列名, 1) OVER (PARTITION BY 用户 ORDER BY 日期) 可以直接取出同一用户“上一笔订单”的金额，轻松对比前后增长或复购变化。',
+    enDesc: 'LAG(col, 1) OVER (PARTITION BY user ORDER BY date) fetches the previous row’s value within a partition, making period-over-period comparisons effortless.',
+    example: `SELECT user_id, order_date, amount,
+  LAG(amount, 1) OVER (PARTITION BY user_id ORDER BY order_date) AS prev_amount
+FROM orders
+WHERE status = 'paid';`,
+    tipZh: '每个用户的第一笔订单没有“上一笔”，所以它的 prev_amount 会显示为 NULL，这是完全正常的。',
+    tipEn: 'Each user’s first order has no preceding row, so prev_amount naturally evaluates to NULL.',
+    challengeZh: '查询 orders 表中 status = \'paid\' 的订单（order_id, user_id, order_date, amount），并用 LAG() 计算同一用户上一笔订单的金额（prev_amount）。',
+    challengeEn: 'For paid orders, query order_id, user_id, order_date, amount, and prev_amount using LAG partitioned by user_id ordered by order_date.',
+    starterCode: `SELECT order_id, user_id, order_date, amount,
+  LAG(amount, 1) OVER (PARTITION BY user_id ORDER BY order_date) AS prev_amount
+FROM orders
+WHERE status = 'paid'
+ORDER BY user_id, order_date;`,
+    solutionCode: `SELECT order_id, user_id, order_date, amount,
+  LAG(amount, 1) OVER (PARTITION BY user_id ORDER BY order_date) AS prev_amount
+FROM orders
+WHERE status = 'paid'
+ORDER BY user_id, order_date;`,
+    hintZh: '使用 LAG(amount, 1) OVER (PARTITION BY user_id ORDER BY order_date) AS prev_amount。',
+    hintEn: 'Use LAG(amount, 1) OVER (PARTITION BY user_id ORDER BY order_date) AS prev_amount.',
+    validate: (res) => res.rows && res.rows.length === 7 && res.rows.some(r => r.prev_amount === 120)
+  },
+  {
+    id: '5.4', stage: 5, lang: 'PY',
+    zhTitle: 'Python 统计分析与线性回归基础 (均值、标准差与斜率)',
+    enTitle: 'Statistical Analysis & Linear Regression in Python',
+    zhDesc: '掌握均值（Mean）、样本标准差（SD）以及简单线性回归斜率 beta = Cov(X, Y) / Var(X)，你就能用 Python 量化变量之间的相关性、评估实验效应或建立预测基线模型。',
+    enDesc: 'Computing sample mean, standard deviation (SD), and OLS linear regression slope beta = Cov(X, Y) / Var(X) empowers you to quantify relationships and build baseline predictive models.',
+    example: `x = [1.0, 2.0, 3.0, 4.0]
+y = [2.0, 4.0, 6.0, 8.0]
+mx = sum(x) / len(x)
+my = sum(y) / len(y)
+cov_xy = 0
+var_x = 0
+for i in range(len(x)):
+    cov_xy += (x[i] - mx) * (y[i] - my)
+    var_x += (x[i] - mx) ** 2
+beta = cov_xy / var_x
+print("Slope beta:", beta)`,
+    tipZh: '样本方差的分母使用 n - 1（贝塞尔校正），可无偏估计总体波动水平。',
+    tipEn: 'Divide squared deviations by n - 1 (Bessel’s correction) for an unbiased sample standard deviation.',
+    challengeZh: '计算观测数据 x = [1, 2, 3, 4, 5] 与 y = [3, 5, 7, 9, 11] 的线性回归斜率 beta，并打印结果（应输出 2）。',
+    challengeEn: 'Compute the OLS regression slope beta for x = [1, 2, 3, 4, 5] and y = [3, 5, 7, 9, 11] and print it (2).',
+    starterCode: `x = [1, 2, 3, 4, 5]
+y = [3, 5, 7, 9, 11]
+mx = sum(x) / len(x)
+my = sum(y) / len(y)
+cov_xy = 0
+var_x = 0
+for i in range(len(x)):
+    cov_xy += (x[i] - mx) * (y[i] - my)
+    var_x += (x[i] - mx) ** 2
+beta = cov_xy / var_x
+print("Slope beta:", beta)`,
+    solutionCode: `x = [1, 2, 3, 4, 5]
+y = [3, 5, 7, 9, 11]
+mx = sum(x) / len(x)
+my = sum(y) / len(y)
+cov_xy = 0
+var_x = 0
+for i in range(len(x)):
+    cov_xy += (x[i] - mx) * (y[i] - my)
+    var_x += (x[i] - mx) ** 2
+beta = cov_xy / var_x
+print("Slope beta:", beta)`,
+    hintZh: 'y = 2x + 1，因此斜率 beta = cov_xy / var_x = 2.0。',
+    hintEn: 'Since y = 2x + 1, beta = cov_xy / var_x = 2.0.',
+    validate: (res) => res.text && res.text.includes('2')
+  },
+
+  // STAGE 6: FULL-STACK INTEGRATION & CAPSTONES
+  {
+    id: '6.1', stage: 6, lang: 'SQL',
+    zhTitle: 'SQL 索引原理与高效查询规范 (SARGable)',
+    enTitle: 'SQL Indexes & High-Performance Query Habits',
+    zhDesc: '当数据量达到百万甚至上亿行时，数据库靠“索引（Index，类似书本目录）”快速定位数据。如果在 WHERE 条件里对索引列套用函数或运算（如 amount * 2 > 500），索引就会失效导致全表慢扫描。保持列裸露在比较符一侧，查询速度可提升百倍。',
+    enDesc: 'Indexes act like a book’s table of contents. Avoid wrapping indexed columns in functions or math expressions in WHERE clauses so the database can use fast index range scans.',
+    example: `-- 推荐写法（可利用索引进行范围扫描）：
+SELECT order_id, user_id, order_date, amount
+FROM orders
+WHERE order_date >= '2026-02-01' AND order_date < '2026-04-01';`,
+    tipZh: '只 SELECT 你真正需要的列，避免在生产环境中随意写 SELECT *，既省内存又快。',
+    tipEn: 'Project only the columns you actually need rather than SELECT * to minimize I/O and memory usage.',
+    challengeZh: '编写一条高效范围查询：仅选取 orders 表中 order_date 在 \'2026-02-01\'（含）到 \'2026-03-31\'（含）之间的 order_id, order_date, amount。',
+    challengeEn: 'Write an index-friendly range query selecting order_id, order_date, amount from orders between 2026-02-01 and 2026-03-31.',
+    starterCode: `SELECT order_id, order_date, amount
+FROM orders
+WHERE order_date >= '2026-02-01'
+  AND order_date <= '2026-03-31';`,
+    solutionCode: `SELECT order_id, order_date, amount
+FROM orders
+WHERE order_date >= '2026-02-01'
+  AND order_date <= '2026-03-31';`,
+    hintZh: '使用 WHERE order_date >= \'2026-02-01\' AND order_date <= \'2026-03-31\'。',
+    hintEn: 'Use WHERE order_date >= \'2026-02-01\' AND order_date <= \'2026-03-31\'.',
+    validate: (res) => res.rows && res.rows.length === 5
+  },
+  {
+    id: '6.2', stage: 6, lang: 'BOTH',
+    zhTitle: 'SQL + Python 双剑合璧：连接数据库与安全参数化查询',
+    enTitle: 'Connecting Python & SQL with Safe Parameterized Queries',
+    zhDesc: '真正的精通，是让 SQL 负责海量数据的筛选与聚合，再用 Python 读取结果做深度计算。连接数据库时，务必使用问号 ? 占位符传入参数，绝不用字符串拼接，这样既防报错又防 SQL 注入攻击。',
+    enDesc: 'True mastery combines SQL for heavy data filtering/aggregation with Python for downstream modeling. Always pass parameters via ? placeholders rather than string formatting.',
+    example: `import sqlite3
+
+conn = sqlite3.connect(":memory:")
+cur = conn.cursor()
+cur.execute("SELECT COUNT(*), SUM(amount) FROM orders WHERE status = ?", ("paid",))
+cnt, total = cur.fetchone()
+print(f"Paid orders: {cnt}, Total: {total}")`,
+    tipZh: '单元素元组在 Python 里必须加一个逗号，例如 ("paid",)，否则会被当成普通字符串。',
+    tipEn: 'Single-element tuples in Python require a trailing comma: ("paid",).',
+    challengeZh: '在 Python 中通过 sqlite3 参数化查询（传入参数 ("Computer Science",)），统计 students 表中该专业的平均分（AVG(score)）并打印（应输出 94）。',
+    challengeEn: 'Query AVG(score) from students for major = ? passing ("Computer Science",) via sqlite3 in Python and print it (94).',
+    starterCode: `import sqlite3
+
+conn = sqlite3.connect(":memory:")
+cur = conn.cursor()
+cur.execute("SELECT AVG(score) FROM students WHERE major = ?", ("Computer Science",))
+avg_score = cur.fetchone()[0]
+print("CS Average:", avg_score)`,
+    solutionCode: `import sqlite3
+
+conn = sqlite3.connect(":memory:")
+cur = conn.cursor()
+cur.execute("SELECT AVG(score) FROM students WHERE major = ?", ("Computer Science",))
+avg_score = cur.fetchone()[0]
+print("CS Average:", avg_score)`,
+    hintZh: '使用 cur.execute("SELECT AVG(score) FROM students WHERE major = ?", ("Computer Science",))。',
+    hintEn: 'Use cur.execute("SELECT AVG(score) FROM students WHERE major = ?", ("Computer Science",)).',
+    validate: (res) => res.text && res.text.includes('94')
+  },
+  {
+    id: '6.3', stage: 6, lang: 'SQL',
+    zhTitle: '综合实战 I：用户同期群留存与活跃矩阵 (Cohort Analysis)',
+    enTitle: 'Capstone I: User Cohort Retention & Activity Matrix',
+    zhDesc: '同期群分析（Cohort Analysis）是衡量长期留存的核心方法：按用户首次加入月份（cohort）与后续实际消费月份（SUBSTR(order_date, 1, 7)）分组，清晰追踪每一批用户的持续活跃情况。',
+    enDesc: 'Cohort analysis tracks user retention over time by grouping users by their initial cohort month and each subsequent active month.',
+    example: `SELECT cohort,
+  SUBSTR(order_date, 1, 7) AS active_month,
+  COUNT(DISTINCT user_id) AS active_users
+FROM orders
+WHERE status = 'paid'
+GROUP BY cohort, active_month
+ORDER BY cohort, active_month;`,
+    tipZh: 'SUBSTR(order_date, 1, 7) 可以从 \'2026-02-14\' 中精确截取前 7 个字符 \'2026-02\' 作为月份。',
+    tipEn: 'SUBSTR(order_date, 1, 7) extracts the YYYY-MM month prefix from an ISO date string.',
+    challengeZh: '运行同期群分析查询：统计 orders 表中 status = \'paid\' 的订单，按 cohort 与 active_month（SUBSTR(order_date, 1, 7)）分组计算独立活跃用户数 active_users。',
+    challengeEn: 'Group paid orders by cohort and active_month (SUBSTR(order_date, 1, 7)) to count distinct active_users.',
+    starterCode: `SELECT cohort,
+  SUBSTR(order_date, 1, 7) AS active_month,
+  COUNT(DISTINCT user_id) AS active_users
+FROM orders
+WHERE status = 'paid'
+GROUP BY cohort, active_month
+ORDER BY cohort, active_month;`,
+    solutionCode: `SELECT cohort,
+  SUBSTR(order_date, 1, 7) AS active_month,
+  COUNT(DISTINCT user_id) AS active_users
+FROM orders
+WHERE status = 'paid'
+GROUP BY cohort, active_month
+ORDER BY cohort, active_month;`,
+    hintZh: '使用 COUNT(DISTINCT user_id) AS active_users 统计不重复活跃人数。',
+    hintEn: 'Use COUNT(DISTINCT user_id) AS active_users.',
+    validate: (res) => res.rows && res.rows.length === 6 && res.rows[0].active_users === 2
+  },
+  {
+    id: '6.4', stage: 6, lang: 'BOTH',
+    zhTitle: '综合实战 II：SQL + Python 自动化异常检测流水线',
+    enTitle: 'Capstone II: End-to-End SQL + Python Anomaly Detection Pipeline',
+    zhDesc: '恭喜来到最后一课！我们将用 SQL 从数据库中提取所有已支付订单，再在 Python 中计算均值与标准差，自动找出偏离均值超过 2 倍标准差（Z-Score > 2.0）的异常大额订单。你已经具备独立构建完整数据流水线的能力！',
+    enDesc: 'Welcome to the final capstone! Extract paid orders with SQL, compute mean and standard deviation in Python, and flag outlier transactions exceeding Z-Score > 2.0.',
+    example: `import sqlite3
+
+conn = sqlite3.connect(":memory:")
+cur = conn.cursor()
+cur.execute("SELECT order_id, user_id, amount FROM orders WHERE status = 'paid'")
+rows = cur.fetchall()
+amts = []
+for r in rows:
+    amts.append(r[2])
+mu = sum(amts) / len(amts)
+sq_dev = []
+for x in amts:
+    sq_dev.append((x - mu) ** 2)
+sd = (sum(sq_dev) / (len(amts) - 1)) ** 0.5
+for oid, uid, amt in rows:
+    z = (amt - mu) / sd
+    if z > 2.0:
+        print(f"Outlier Order #{oid} ({uid}): amount={amt}, Z={z:.2f}")`,
+    tipZh: '这就是现实工作与科研中最标准的工作流：SQL 负责取数与初步聚合，Python 负责统计检验、建模与自动化报警。',
+    tipEn: 'This represents the gold-standard workflow: SQL handles extraction and aggregation while Python powers statistical modeling and alerts.',
+    challengeZh: '运行端到端异常检测脚本，找出 orders 表中 Z-Score > 2.0 的异常订单并打印其订单号（应检测出订单 #8，金额 1500）。',
+    challengeEn: 'Run the end-to-end anomaly detection pipeline to flag and print the outlier order_id with Z-Score > 2.0 (Order #8).',
+    starterCode: `import sqlite3
+
+conn = sqlite3.connect(":memory:")
+cur = conn.cursor()
+cur.execute("SELECT order_id, user_id, amount FROM orders WHERE status = 'paid'")
+rows = cur.fetchall()
+
+amts = []
+for r in rows:
+    amts.append(r[2])
+mu = sum(amts) / len(amts)
+sq_dev = []
+for x in amts:
+    sq_dev.append((x - mu) ** 2)
+sd = (sum(sq_dev) / (len(amts) - 1)) ** 0.5
+
+for oid, uid, amt in rows:
+    z = (amt - mu) / sd
+    if z > 2.0:
+        print(f"Detected Outlier Order #{oid}: user={uid}, amount={amt}, Z={z:.2f}")`,
+    solutionCode: `import sqlite3
+
+conn = sqlite3.connect(":memory:")
+cur = conn.cursor()
+cur.execute("SELECT order_id, user_id, amount FROM orders WHERE status = 'paid'")
+rows = cur.fetchall()
+
+amts = []
+for r in rows:
+    amts.append(r[2])
+mu = sum(amts) / len(amts)
+sq_dev = []
+for x in amts:
+    sq_dev.append((x - mu) ** 2)
+sd = (sum(sq_dev) / (len(amts) - 1)) ** 0.5
+
+for oid, uid, amt in rows:
+    z = (amt - mu) / sd
+    if z > 2.0:
+        print(f"Detected Outlier Order #{oid}: user={uid}, amount={amt}, Z={z:.2f}")`,
+    hintZh: '直接点击运行或验证，观察 Z-Score > 2.0 检出的订单 #8。',
+    hintEn: 'Run the pipeline to detect Order #8 whose Z-Score exceeds 2.0.',
+    validate: (res) => res.text && res.text.includes('#8')
+  }
+];
+
+// ============================================================================
+// 3. BILINGUAL GLOSSARY
+// ============================================================================
+const GLOSSARY = [
+  { en: 'Variable', zh: '变量', desc: '用来存储数据的命名容器，例如 score = 95。' },
+  { en: 'List', zh: '列表', desc: 'Python 中有序可变的集合，用方括号 [...] 表示。' },
+  { en: 'Dictionary (Dict)', zh: '字典', desc: 'Python 中存储键值对 {"key": value} 的高速查找结构。' },
+  { en: 'Set', zh: '集合', desc: '自动去除重复元素的无序容器，适合去重统计。' },
+  { en: 'Function', zh: '函数', desc: '用 def 封装的可复用代码块，接收参数并 return 结果。' },
+  { en: 'SELECT / WHERE', zh: '查询与过滤', desc: 'SQL 最核心子句，SELECT 选列，WHERE 按条件筛选行。' },
+  { en: 'GROUP BY / HAVING', zh: '分组与组后过滤', desc: '将数据按类别分组聚合，并用 HAVING 筛选聚合结果。' },
+  { en: 'INNER / LEFT JOIN', zh: '内连接与左连接', desc: '按共同关联键合并多张表；LEFT JOIN 保留左表全部记录。' },
+  { en: 'CTE (WITH)', zh: '公用表表达式', desc: '使用 WITH 定义的临时命名查询块，让复杂 SQL 模块化。' },
+  { en: 'Window Function', zh: '窗口函数', desc: 'OVER (PARTITION BY ... ORDER BY ...) 在不折叠明细行的情况下做组内排名或前后对比。' },
+  { en: 'Index (B-Tree)', zh: '数据库索引', desc: '加速查询的数据目录结构；避免在 WHERE 中对索引列套用函数。' },
+  { en: 'Parameterized Query', zh: '参数化查询', desc: '使用 ? 占位符安全绑定外部参数，彻底防止 SQL 注入。' },
+  { en: 'Z-Score', zh: '标准分数', desc: '衡量数据点偏离平均值多少个标准差，常用于异常值检测。' },
+  { en: 'Cohort Analysis', zh: '同期群分析', desc: '按首次加入时间划分用户批次并追踪后续各月留存表现。' }
+];
+
+// ============================================================================
+// 4. BUILT-IN ZERO-DEPENDENCY SQL & PYTHON SANDBOX ENGINE
+// ============================================================================
+function cloneRows(rows) {
+  return rows.map(r => ({ ...r }));
+}
+
+function splitTopLevelCommas(str) {
+  const parts = [];
+  let depth = 0, inStr = false, quote = '', cur = '';
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (inStr) {
+      cur += ch;
+      if (ch === quote && str[i - 1] !== '\\') inStr = false;
+    } else if (ch === "'" || ch === '"') {
+      inStr = true; quote = ch; cur += ch;
+    } else if (ch === '(') {
+      depth++; cur += ch;
+    } else if (ch === ')') {
+      depth--; cur += ch;
+    } else if (ch === ',' && depth === 0) {
+      parts.push(cur.trim()); cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts;
+}
+
+function evalSqlExpr(expr, row) {
+  expr = expr.trim();
+  if (/^NULL$/i.test(expr)) return null;
+  if (/^'(.*)'$/.test(expr)) return expr.slice(1, -1);
+  if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+
+  const subM = expr.match(/^SUBSTR\(\s*([^,]+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
+  if (subM) {
+    const val = String(evalSqlExpr(subM[1], row) ?? '');
+    return val.substr(Number(subM[2]) - 1, Number(subM[3]));
+  }
+
+  const rndM = expr.match(/^ROUND\(\s*(.+)\s*,\s*(\d+)\s*\)$/i);
+  if (rndM) {
+    const v = Number(evalSqlExpr(rndM[1], row));
+    const d = Number(rndM[2]);
+    return Number(v.toFixed(d));
+  }
+
+  if (/^CASE\b/i.test(expr) && /\bEND$/i.test(expr)) {
+    const inner = expr.replace(/^CASE\b/i, '').replace(/\bEND$/i, '').trim();
+    const whenParts = inner.split(/\bWHEN\b/i).slice(1);
+    for (const wp of whenParts) {
+      const m = wp.match(/^([\s\S]+?)\bTHEN\b([\s\S]+?)(?:\bELSE\b([\s\S]+))?$/i);
+      if (m) {
+        if (evalSqlCond(m[1].trim(), row)) return evalSqlExpr(m[2].trim(), row);
+        if (m[3]) return evalSqlExpr(m[3].trim(), row);
+      }
+    }
+    const elseM = inner.match(/\bELSE\b([\s\S]+)$/i);
+    return elseM ? evalSqlExpr(elseM[1].trim(), row) : null;
+  }
+
+  if (expr in row) return row[expr];
+  const cleanCol = expr.replace(/^\[|\]$/g, '').split('.').pop();
+  if (cleanCol in row) return row[cleanCol];
+  return null;
+}
+
+function evalSqlCond(cond, row) {
+  cond = cond.trim();
+  const andParts = cond.split(/\s+AND\s+/i);
+  if (andParts.length > 1) return andParts.every(p => evalSqlCond(p, row));
+
+  const isNullM = cond.match(/^(.+?)\s+IS\s+NULL$/i);
+  if (isNullM) return evalSqlExpr(isNullM[1], row) === null;
+
+  const isNotNullM = cond.match(/^(.+?)\s+IS\s+NOT\s+NULL$/i);
+  if (isNotNullM) return evalSqlExpr(isNotNullM[1], row) !== null;
+
+  const inM = cond.match(/^(.+?)\s+IN\s*\((.+)\)$/i);
+  if (inM) {
+    const lhs = evalSqlExpr(inM[1], row);
+    const vals = splitTopLevelCommas(inM[2]).map(v => evalSqlExpr(v, row));
+    return vals.includes(lhs);
+  }
+
+  const betweenM = cond.match(/^(.+?)\s+BETWEEN\s+(.+?)\s+AND\s+(.+)$/i);
+  if (betweenM) {
+    const v = evalSqlExpr(betweenM[1], row);
+    return v >= evalSqlExpr(betweenM[2], row) && v <= evalSqlExpr(betweenM[3], row);
+  }
+
+  const cmpM = cond.match(/^(.+?)\s*(>=|<=|!=|<>|=|>|<)\s*(.+)$/);
+  if (cmpM) {
+    const lhs = evalSqlExpr(cmpM[1], row);
+    const rhs = evalSqlExpr(cmpM[3], row);
+    if (lhs === null || rhs === null) return false;
+    switch (cmpM[2]) {
+      case '=': return lhs == rhs;
+      case '!=':
+      case '<>': return lhs != rhs;
+      case '>=': return lhs >= rhs;
+      case '<=': return lhs <= rhs;
+      case '>': return lhs > rhs;
+      case '<': return lhs < rhs;
+    }
+  }
+  return false;
+}
+
+function executeSql(rawSql, params = []) {
+  let paramIdx = 0;
+  let sql = rawSql.replace(/--.*$/gm, '').trim().replace(/;+$/, '');
+  sql = sql.replace(/\?/g, () => {
+    const val = params[paramIdx++];
+    return typeof val === 'string' ? `'${val.replace(/'/g, "''")}'` : String(val);
+  });
+
+  const ctes = {};
+  if (/^WITH\b/i.test(sql)) {
+    let rest = sql.replace(/^WITH\s+/i, '');
+    while (true) {
+      const nameM = rest.match(/^([a-zA-Z0-9_]+)\s+AS\s*\(/i);
+      if (!nameM) break;
+      const cteName = nameM[1];
+      let start = nameM[0].length, depth = 1, i = start;
+      while (i < rest.length && depth > 0) {
+        if (rest[i] === '(') depth++;
+        else if (rest[i] === ')') depth--;
+        i++;
+      }
+      const cteBody = rest.slice(start, i - 1).trim();
+      ctes[cteName] = executeSingleSelect(cteBody, ctes);
+      rest = rest.slice(i).trim();
+      if (rest.startsWith(',')) rest = rest.slice(1).trim();
+      else break;
+    }
+    sql = rest;
+  }
+
+  const rows = executeSingleSelect(sql, ctes);
+  return { rows };
+}
+
+function executeSingleSelect(sql, ctes) {
+  let distinct = false;
+  if (/^SELECT\s+DISTINCT\b/i.test(sql)) {
+    distinct = true;
+    sql = sql.replace(/^SELECT\s+DISTINCT\b/i, 'SELECT');
+  }
+
+  const m = sql.match(/^SELECT\s+([\s\S]+?)\s+FROM\s+([a-zA-Z0-9_]+)(?:\s+(?:AS\s+)?([a-zA-Z0-9_]+))?([\s\S]*)$/i);
+  if (!m) throw new Error('SQL 语法错误：预期 SELECT ... FROM <table> / Expected SELECT ... FROM <table>');
+  const selectClause = m[1].trim();
+  const baseTable = m[2].trim();
+  const baseAlias = m[3] && !/^(LEFT|INNER|JOIN|WHERE|GROUP|HAVING|ORDER|LIMIT)$/i.test(m[3]) ? m[3] : baseTable;
+  let tail = (m[3] && baseAlias === baseTable ? m[3] + ' ' : '') + (m[4] || '');
+  tail = tail.trim();
+
+  const source = ctes[baseTable] || DB[baseTable];
+  if (!source) throw new Error(`找不到数据表: ${baseTable}`);
+  let rows = cloneRows(source);
+
+  const joinM = tail.match(/^(LEFT\s+JOIN|INNER\s+JOIN|JOIN)\s+([a-zA-Z0-9_]+)(?:\s+(?:AS\s+)?([a-zA-Z0-9_]+))?\s+ON\s+([\s\S]+?)(?=\s+(?:WHERE|GROUP\s+BY|HAVING|ORDER\s+BY|LIMIT)\b|$)/i);
+  if (joinM) {
+    const joinType = joinM[1].toUpperCase();
+    const joinTable = joinM[2];
+    const joinAlias = joinM[3] || joinTable;
+    const onCond = joinM[4].trim();
+    const rightRows = ctes[joinTable] || DB[joinTable];
+    if (!rightRows) throw new Error(`找不到连接表: ${joinTable}`);
+    const joined = [];
+    for (const l of rows) {
+      let matched = false;
+      for (const r of rightRows) {
+        const merged = { ...r, ...l };
+        for (const k in l) merged[`${baseAlias}.${k}`] = l[k];
+        for (const k in r) merged[`${joinAlias}.${k}`] = r[k];
+        if (evalSqlCond(onCond, merged)) {
+          joined.push(merged);
+          matched = true;
+        }
+      }
+      if (!matched && joinType.startsWith('LEFT')) {
+        const nullRight = {};
+        if (rightRows[0]) for (const k in rightRows[0]) nullRight[k] = null;
+        joined.push({ ...nullRight, ...l });
+      }
+    }
+    rows = joined;
+    tail = tail.slice(joinM[0].length).trim();
+  }
+
+  const whereM = tail.match(/^WHERE\s+([\s\S]+?)(?=\s+(?:GROUP\s+BY|HAVING|ORDER\s+BY|LIMIT)\b|$)/i);
+  if (whereM) {
+    rows = rows.filter(r => evalSqlCond(whereM[1], r));
+    tail = tail.slice(whereM[0].length).trim();
+  }
+
+  const groupM = tail.match(/^GROUP\s+BY\s+([\s\S]+?)(?=\s+(?:HAVING|ORDER\s+BY|LIMIT)\b|$)/i);
+  const selectItems = splitTopLevelCommas(selectClause);
+  const hasAgg = groupM || selectItems.some(it => /\b(COUNT|SUM|AVG|MIN|MAX)\s*\(/i.test(it) && !/\bOVER\s*\(/i.test(it));
+
+  if (hasAgg) {
+    const groupCols = groupM ? splitTopLevelCommas(groupM[1]).map(c => c.replace(/^\[|\]$/g, '').split('.').pop()) : [];
+    const groupValue = (row, col) => {
+      if (col in row) return row[col];
+      for (const item of selectItems) {
+        const aliasM = item.match(/^([\s\S]+?)\s+AS\s+([a-zA-Z0-9_]+)$/i);
+        if (aliasM && aliasM[2].toLowerCase() === col.toLowerCase()) {
+          return evalSqlExpr(aliasM[1].trim(), row);
+        }
+      }
+      return undefined;
+    };
+    if (groupM) tail = tail.slice(groupM[0].length).trim();
+    const buckets = new Map();
+    for (const r of rows) {
+      const key = groupCols.map(c => String(groupValue(r, c))).join('||');
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(r);
+    }
+    const aggRows = [];
+    for (const [, grp] of buckets) {
+      const outRow = {};
+      for (const gc of groupCols) outRow[gc] = groupValue(grp[0], gc);
+      for (const item of selectItems) {
+        const aliasM = item.match(/^([\s\S]+?)\s+AS\s+([a-zA-Z0-9_]+)$/i);
+        const expr = aliasM ? aliasM[1].trim() : item.trim();
+        const outName = aliasM ? aliasM[2].trim() : expr.replace(/^\[|\]$/g, '').split('.').pop();
+        outRow[outName] = evalAggExpr(expr, grp);
+      }
+      aggRows.push(outRow);
+    }
+    rows = aggRows;
+
+    const havM = tail.match(/^HAVING\s+([\s\S]+?)(?=\s+(?:ORDER\s+BY|LIMIT)\b|$)/i);
+    if (havM) {
+      rows = rows.filter(r => evalSqlCond(havM[1], r));
+      tail = tail.slice(havM[0].length).trim();
+    }
+  } else {
+    const projected = rows.map(r => ({ ...r }));
+    for (const item of selectItems) {
+      const winM = item.match(/^([\s\S]+?)\s+OVER\s*\(([\s\S]*?)\)\s*(?:AS\s+([a-zA-Z0-9_]+))?$/i);
+      if (winM) {
+        const fnExpr = winM[1].trim();
+        const spec = winM[2].trim();
+        const alias = winM[3] || 'win_col';
+        const partM = spec.match(/PARTITION\s+BY\s+([\s\S]+?)(?=\s+ORDER\s+BY|$)/i);
+        const ordM = spec.match(/ORDER\s+BY\s+([\s\S]+)$/i);
+        const partCols = partM ? splitTopLevelCommas(partM[1]).map(c => c.split('.').pop()) : [];
+        const parts = new Map();
+        projected.forEach((r, idx) => {
+          const k = partCols.map(c => String(r[c])).join('||');
+          if (!parts.has(k)) parts.set(k, []);
+          parts.get(k).push(idx);
+        });
+        for (const [, idxs] of parts) {
+          if (ordM) {
+            const [oColRaw, oDirRaw] = ordM[1].trim().split(/\s+/);
+            const oCol = oColRaw.split('.').pop();
+            const desc = /^DESC$/i.test(oDirRaw || '');
+            idxs.sort((a, b) => {
+              const va = projected[a][oCol], vb = projected[b][oCol];
+              if (va === vb) return 0;
+              return (va > vb ? 1 : -1) * (desc ? -1 : 1);
+            });
+          }
+          idxs.forEach((rowIdx, pos) => {
+            if (/^ROW_NUMBER\(\)/i.test(fnExpr)) {
+              projected[rowIdx][alias] = pos + 1;
+            } else if (/^LAG\(/i.test(fnExpr)) {
+              const lagM = fnExpr.match(/^LAG\(\s*([^,]+)(?:\s*,\s*(\d+))?\s*\)/i);
+              const col = lagM[1].trim().split('.').pop();
+              const off = Number(lagM[2] || 1);
+              projected[rowIdx][alias] = pos - off >= 0 ? projected[idxs[pos - off]][col] : null;
+            }
+          });
+        }
+      }
+    }
+
+    if (selectClause !== '*') {
+      rows = projected.map(r => {
+        const out = {};
+        for (const item of selectItems) {
+          if (/\bOVER\s*\(/i.test(item)) {
+            const aliasM = item.match(/\bAS\s+([a-zA-Z0-9_]+)$/i);
+            const alias = aliasM ? aliasM[1] : 'win_col';
+            out[alias] = r[alias];
+          } else {
+            const aliasM = item.match(/^([\s\S]+?)\s+AS\s+([a-zA-Z0-9_]+)$/i);
+            const expr = aliasM ? aliasM[1].trim() : item.trim();
+            const outName = aliasM ? aliasM[2].trim() : expr.replace(/^\[|\]$/g, '').split('.').pop();
+            out[outName] = evalSqlExpr(expr, r);
+          }
+        }
+        return out;
+      });
+    } else {
+      rows = projected;
+    }
+  }
+
+  if (distinct) {
+    const seen = new Set();
+    rows = rows.filter(r => {
+      const k = JSON.stringify(r);
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  }
+
+  const orderM = tail.match(/^ORDER\s+BY\s+([\s\S]+?)(?=\s+LIMIT\b|$)/i);
+  if (orderM) {
+    const specs = splitTopLevelCommas(orderM[1]).map(s => {
+      const [col, dir] = s.trim().split(/\s+/);
+      return { col: col.split('.').pop(), desc: /^DESC$/i.test(dir || '') };
+    });
+    rows.sort((a, b) => {
+      for (const sp of specs) {
+        const va = a[sp.col], vb = b[sp.col];
+        if (va === vb) continue;
+        if (va === null) return 1;
+        if (vb === null) return -1;
+        return (va > vb ? 1 : -1) * (sp.desc ? -1 : 1);
+      }
+      return 0;
+    });
+    tail = tail.slice(orderM[0].length).trim();
+  }
+
+  const limitM = tail.match(/^LIMIT\s+(\d+)/i);
+  if (limitM) {
+    rows = rows.slice(0, Number(limitM[1]));
+  }
+
+  return rows;
+}
+
+function evalAggExpr(expr, grp) {
+  const rndM = expr.match(/^ROUND\(\s*(.+)\s*,\s*(\d+)\s*\)$/i);
+  if (rndM) return Number(Number(evalAggExpr(rndM[1], grp)).toFixed(Number(rndM[2])));
+
+  if (/^COUNT\(\s*\*\s*\)$/i.test(expr)) return grp.length;
+  const distM = expr.match(/^COUNT\(\s*DISTINCT\s+([^)]+)\s*\)$/i);
+  if (distM) {
+    const col = distM[1].trim().split('.').pop();
+    return new Set(grp.map(r => r[col]).filter(v => v !== null)).size;
+  }
+  const cntM = expr.match(/^COUNT\(\s*([^)]+)\s*\)$/i);
+  if (cntM) {
+    const col = cntM[1].trim().split('.').pop();
+    return grp.filter(r => r[col] !== null).length;
+  }
+  const sumM = expr.match(/^SUM\(\s*([\s\S]+)\s*\)$/i);
+  if (sumM) {
+    return grp.reduce((acc, r) => acc + Number(evalSqlExpr(sumM[1], r) || 0), 0);
+  }
+  const avgM = expr.match(/^AVG\(\s*([\s\S]+)\s*\)$/i);
+  if (avgM) {
+    const vals = grp.map(r => evalSqlExpr(avgM[1], r)).filter(v => v !== null).map(Number);
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  }
+  const maxM = expr.match(/^MAX\(\s*([\s\S]+)\s*\)$/i);
+  if (maxM) {
+    const vals = grp.map(r => evalSqlExpr(maxM[1], r)).filter(v => v !== null).map(Number);
+    return vals.length ? Math.max(...vals) : null;
+  }
+  const minM = expr.match(/^MIN\(\s*([\s\S]+)\s*\)$/i);
+  if (minM) {
+    const vals = grp.map(r => evalSqlExpr(minM[1], r)).filter(v => v !== null).map(Number);
+    return vals.length ? Math.min(...vals) : null;
+  }
+  return evalSqlExpr(expr, grp[0]);
+}
+
+// Built-in Python Sandbox Engine
+function executePython(pyCode) {
+  const logs = [];
+  const sqlite3 = {
+    connect: () => ({
+      cursor: () => {
+        let lastRows = [];
+        return {
+          execute: (sql, params = []) => {
+            const res = executeSql(sql, params);
+            lastRows = res.rows.map(r => Object.values(r));
+          },
+          fetchone: () => lastRows[0] || null,
+          fetchall: () => lastRows
+        };
+      }
+    })
+  };
+
+  const lines = pyCode.split('\n');
+  const jsLines = [];
+  const indentStack = [0];
+
+  for (let rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    if (trimmed.startsWith('import ') || trimmed.startsWith('from ')) continue;
+
+    const indent = rawLine.match(/^\s*/)[0].length;
+    while (indent < indentStack[indentStack.length - 1]) {
+      indentStack.pop();
+      jsLines.push(' '.repeat(indentStack[indentStack.length - 1]) + '}');
+    }
+
+    let line = trimmed;
+    line = line.replace(/\bNone\b/g, 'null').replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false');
+    line = line.replace(/\bis\s+not\s+null\b/gi, '!== null').replace(/\bis\s+null\b/gi, '=== null');
+    line = line.replace(/f"([^"]*)"/g, (_, content) => {
+      const tpl = content.replace(/\{([^}:]+)(?::\.(\d+)f)?\}/g, (__, expr, dec) => {
+        return dec ? `\${Number(${expr}).toFixed(${dec})}` : `\${${expr}}`;
+      });
+      return '`' + tpl + '`';
+    });
+    line = line.replace(/\blen\(\s*set\(\s*([^)]+)\s*\)\s*\)/g, '(new Set($1).size)');
+    line = line.replace(/sum\(\s*(.+?)\s+for\s+(\w+)\s*,\s*(\w+)\s+in\s+zip\(\s*(\w+)\s*,\s*(\w+)\s*\)\s*\)/g, (_, expr, a, b, x, y) => {
+      return `(${x}.reduce((_acc, ${a}, _i) => { const ${b} = ${y}[_i]; return _acc + (${expr}); }, 0))`;
+    });
+    line = line.replace(/sum\(\s*([^()]+?)\s+for\s+(\w+)\s+in\s+([^()]+?)(?:\s+if\s+([^()]+?))?\s*\)/g, (_, expr, v, iter, cond) => {
+      const filt = cond ? `.filter(${v} => ${cond})` : '';
+      return `(${iter}${filt}.reduce((_acc, ${v}) => _acc + Number(${expr}), 0))`;
+    });
+    line = line.replace(/\[\s*([^\[\]]+?)\s+for\s+(\w+)\s+in\s+([^\[\]]+?)(?:\s+if\s+([^\[\]]+?))?\s*\]/g, (_, expr, v, iter, cond) => {
+      const filt = cond ? `.filter(${v} => ${cond})` : '';
+      return `(${iter}${filt}.map(${v} => (${expr})))`;
+    });
+    line = line.replace(/\(\s*("[^"]*"|\d+)\s*,\s*\)/g, '[$1]');
+    line = line.replace(/\(\s*("[^"]*"|\d+)\s*,\s*("[^"]*"|\d+)\s*\)/g, '[$1, $2]');
+    line = line.replace(/\blen\(([^)]+)\)/g, '($1.length ?? $1.size)');
+    line = line.replace(/\bset\(([^)]+)\)/g, 'new Set($1)');
+    line = line.replace(/\bsum\(([^)]+)\)/g, '($1.reduce((a, b) => Number(a) + Number(b), 0))');
+    line = line.replace(/\bmin\(([^)]+)\)/g, 'Math.min(...$1)');
+    line = line.replace(/\bmax\(([^)]+)\)/g, 'Math.max(...$1)');
+    line = line.replace(/\bfloat\(([^)]+)\)/g, 'Number($1)');
+    line = line.replace(/\bround\(([^,]+),\s*(\d+)\)/g, 'Number(Number($1).toFixed($2))');
+    line = line.replace(/\.append\(/g, '.push(');
+    line = line.replace(/\bprint\(/g, '__print(');
+
+    if (line === 'pass') {
+      continue;
+    } else if (line.startsWith('def ') && line.endsWith(':')) {
+      jsLines.push(' '.repeat(indent) + 'function ' + line.slice(4, -1) + ' {');
+      indentStack.push(indent + 4);
+    } else if (line === 'try:') {
+      jsLines.push(' '.repeat(indent) + 'try {');
+      indentStack.push(indent + 4);
+    } else if (line.startsWith('except') && line.endsWith(':')) {
+      jsLines.push(' '.repeat(indent) + 'catch (_e) {');
+      indentStack.push(indent + 4);
+    } else if (line.startsWith('for ') && line.endsWith(':')) {
+      const fm = line.slice(4, -1).match(/^(.+?)\s+in\s+range\(([\s\S]*)\)$/);
+      if (fm) {
+        const args = fm[2].split(',').map(s => s.trim());
+        const start = args.length === 1 ? '0' : args[0];
+        const end = args.length === 1 ? args[0] : args[1];
+        const step = args[2] || '1';
+        jsLines.push(' '.repeat(indent) + `for (let ${fm[1]} = ${start}; ${fm[1]} < ${end}; ${fm[1]} += ${step}) {`);
+      } else {
+        const fm2 = line.slice(4, -1).match(/^(.+?)\s+in\s+(.+)$/);
+        const lhs = fm2[1].includes(',') ? `[${fm2[1]}]` : fm2[1];
+        jsLines.push(' '.repeat(indent) + `for (const ${lhs} of ${fm2[2]}) {`);
+      }
+      indentStack.push(indent + 4);
+    } else if (line.startsWith('if ') && line.endsWith(':')) {
+      let cond = line.slice(3, -1).replace(/\band\b/g, '&&').replace(/\bor\b/g, '||').replace(/\bnot\b/g, '!');
+      jsLines.push(' '.repeat(indent) + `if (${cond}) {`);
+      indentStack.push(indent + 4);
+    } else if (line.startsWith('elif ') && line.endsWith(':')) {
+      let cond = line.slice(5, -1).replace(/\band\b/g, '&&').replace(/\bor\b/g, '||').replace(/\bnot\b/g, '!');
+      jsLines.push(' '.repeat(indent) + `else if (${cond}) {`);
+      indentStack.push(indent + 4);
+    } else if (line === 'else:') {
+      jsLines.push(' '.repeat(indent) + 'else {');
+      indentStack.push(indent + 4);
+    } else {
+      const augM = line.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*(\+=|-=|\*=|\/=)\s*(.+)$/);
+      const multiM = line.match(/^([a-zA-Z0-9_]+)\s*,\s*([a-zA-Z0-9_]+)\s*=\s*(.+)$/);
+      if (augM) {
+        jsLines.push(' '.repeat(indent) + `${augM[1]} ${augM[2]} ${augM[3]};`);
+      } else if (multiM && !line.startsWith('return') && !line.startsWith('__print')) {
+        jsLines.push(' '.repeat(indent) + `var [${multiM[1]}, ${multiM[2]}] = [${multiM[3]}];`);
+      } else if (/^[a-zA-Z0-9_]+\s*=[^=]/.test(line)) {
+        const vName = line.split('=')[0].trim();
+        jsLines.push(' '.repeat(indent) + `var ${vName} = ${line.slice(line.indexOf('=') + 1)};`);
+      } else {
+        jsLines.push(' '.repeat(indent) + line + ';');
+      }
+    }
+  }
+  while (indentStack.length > 1) {
+    indentStack.pop();
+    jsLines.push(' '.repeat(indentStack[indentStack.length - 1]) + '}');
+  }
+
+  const __print = (...args) => {
+    logs.push(args.map(a => Array.isArray(a) ? JSON.stringify(a) : String(a)).join(' '));
+  };
+
+  const fn = new Function('sqlite3', '__print', jsLines.join('\n'));
+  fn(sqlite3, __print);
+  return { text: logs.join('\n') || '(运行成功，无输出 / Executed with no output)' };
+}
+
+// ============================================================================
+// 5. STATE MANAGEMENT, UI RENDERING & MARKDOWN EXPORT
+// ============================================================================
+const STORAGE_KEY = 'sql_py_unified_v4';
+// Safe storage: localStorage may be blocked in sandboxed iframes / some previews
+const memoryStore = {};
+const safeStorage = {
+  getItem(key) {
+    try {
+      if (typeof localStorage !== 'undefined') return localStorage.getItem(key);
+    } catch (e) { /* sandboxed or disabled */ }
+    return memoryStore[key] || null;
+  },
+  setItem(key, value) {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(key, value);
+        return;
+      }
+    } catch (e) { /* sandboxed or disabled */ }
+    memoryStore[key] = value;
+  }
+};
+
+let state = {};
+try {
+  state = JSON.parse(safeStorage.getItem(STORAGE_KEY) || '{}') || {};
+} catch (e) {
+  state = {};
+}
+let advancedMode = false;
+if (!state.completed) state.completed = {};
+if (!state.notes) state.notes = {};
+if (!state.code) state.code = {};
+if (!state.currentId) state.currentId = '1.1';
+if (!state.langMode) state.langMode = 'bi';
+if (!state.theme) state.theme = 'light';
+
+function saveState() {
+  try {
+    safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // ignore quota / sandbox errors
+  }
+}
+
+function setLangMode(mode) {
+  state.langMode = mode;
+  document.body.className = `lang-${mode}`;
+  document.querySelectorAll('.segmented button').forEach(b => b.classList.toggle('active', b.dataset.lang === mode));
+  saveState();
+  renderSidebar();
+  renderLesson();
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  saveState();
+}
+
+function updateProgress() {
+  const done = Object.keys(state.completed).filter(k => state.completed[k]).length;
+  const total = LESSONS.length;
+  document.getElementById('progressText').textContent = `${done} / ${total}`;
+  document.getElementById('progressFill').style.width = `${Math.round((done / total) * 100)}%`;
+}
+
+function renderSidebar() {
+  const query = (document.getElementById('lessonSearch').value || '').toLowerCase();
+  const nav = document.getElementById('curriculumNav');
+  document.getElementById('advancedNavButton').classList.toggle('active', advancedMode);
+  let html = '';
+
+  for (const st of STAGES) {
+    const items = LESSONS.filter(l => {
+      if (l.stage !== st.id) return false;
+      if (query) {
+        const hay = `${l.id} ${l.zhTitle} ${l.enTitle} ${l.lang}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+    if (!items.length) continue;
+
+    html += `<div class="stage-group">
+      <div class="stage-header">
+        <span class="zh-only">${st.zh}</span>
+        <span class="en-only">${st.en}</span>
+      </div>`;
+
+    for (const l of items) {
+      const active = l.id === state.currentId ? 'active' : '';
+      const done = state.completed[l.id] ? 'completed' : '';
+      const tagClass = l.lang === 'SQL' ? 'tag-sql' : (l.lang === 'PY' ? 'tag-py' : 'tag-both');
+      const tagText = l.lang === 'BOTH' ? 'SQL + PY' : l.lang;
+      html += `<button type="button" class="lesson-item ${active} ${done}" onclick="selectLesson('${l.id}')">
+        <span class="lesson-status">✓</span>
+        <div class="lesson-meta">
+          <div class="lesson-title-row">
+            <strong>${l.id}</strong>
+            <span class="zh-only">${l.zhTitle}</span>
+            <span class="en-only">${l.enTitle}</span>
+          </div>
+          <span class="tag ${tagClass}">${tagText}</span>
+        </div>
+      </button>`;
+    }
+    html += `</div>`;
+  }
+  nav.innerHTML = html;
+}
+
+function buildLessonWalkthrough(lesson) {
+  const sqlSteps = [
+    [/^\s*--/, '注释说明查询目的，不会被数据库执行。', 'A comment states intent and is not executed.'],
+    [/^\s*WITH\b/i, '建立命名的中间查询，让复杂步骤更容易拆解。', 'Create a named intermediate query to break down the task.'],
+    [/^\s*SELECT\b/i, '选择最终要展示的列或计算结果。', 'Choose the columns or calculations to return.'],
+    [/^\s*FROM\b/i, '确定数据来源，并先想清楚每行代表什么。', 'Choose the source and define what one row represents.'],
+    [/\bJOIN\b/i, '按两张表的关系组合记录；连接键可能造成行数增长。', 'Combine related records; join keys can multiply rows.'],
+    [/^\s*ON\b/i, '写出两侧的匹配键。', 'Specify the key that matches both sides.'],
+    [/^\s*WHERE\b/i, '在分组前筛选原始记录。', 'Filter source rows before grouping.'],
+    [/^\s*GROUP\s+BY\b/i, '确定汇总粒度：每个分组会产生一行。', 'Set the aggregation grain: each group produces one row.'],
+    [/^\s*HAVING\b/i, '聚合之后再筛选分组。', 'Filter groups after aggregation.'],
+    [/\bOVER\s*\(/i, '计算窗口指标，同时保留明细行。', 'Calculate a window metric while preserving detail rows.'],
+    [/^\s*PARTITION\s+BY\b/i, '把窗口计算分成独立的小组。', 'Split the window into independent partitions.'],
+    [/^\s*ORDER\s+BY\b/i, '指定排序；同值时可能需要稳定的次级排序键。', 'Set ordering; ties may need a stable secondary key.'],
+    [/^\s*CASE\b|^\s*WHEN\b/i, '按顺序判断分支，并检查边界值。', 'Evaluate branches in order and check boundary values.'],
+    [/^\s*LIMIT\b/i, '限制返回的行数。', 'Limit the number of rows returned.']
+  ];
+  const pySteps = [
+    [/^\s*#/, '注释解释意图，不会作为 Python 语句执行。', 'A comment explains intent and is not executed.'],
+    [/^\s*(import|from)\s/, '导入后续步骤要用的模块或工具。', 'Import a module or tool used later.'],
+    [/^\s*def\s/, '定义可复用函数，冒号开启缩进代码块。', 'Define a reusable function; the colon starts an indented block.'],
+    [/^\s*with\s/, '进入受管理的资源作用域，例如自动关闭文件。', 'Enter a managed resource scope, such as an automatically closed file.'],
+    [/^\s*for\s/, '逐个处理集合中的元素。', 'Process items one at a time.'],
+    [/^\s*if\s|^\s*elif\s|^\s*else\s*:/, '根据条件选择执行路径；注意缩进。', 'Choose a branch based on a condition; indentation matters.'],
+    [/^\s*try\s*:/, '开始保护可能失败的操作。', 'Begin a block that may fail.'],
+    [/^\s*except\b/, '捕获预期异常并给出可理解的处理。', 'Catch an expected exception and handle it clearly.'],
+    [/^\s*return\b/, '把计算结果交还给函数调用者。', 'Return the computed value to the caller.'],
+    [/^\s*print\s*\(/, '把当前值输出，便于观察或验证。', 'Print the current value for inspection or verification.'],
+    [/\.append\s*\(/, '把新元素追加到列表末尾。', 'Append a new item to the end of the list.'],
+    [/^\s*if\s+__name__\s*==/, '仅在直接运行这个文件时启动主流程。', 'Run the main flow only when this file is executed directly.']
+  ];
+  const rules = lesson.lang === 'SQL' ? sqlSteps : pySteps;
+  const rows = lesson.example.split('\n').map((line, i) => {
+    const match = rules.find(([re]) => re.test(line));
+    const zh = match ? match[1] : '读取这一行产生的值，并留意它如何传到下一步。';
+    const en = match ? match[2] : 'Track the value produced here and how it flows to the next step.';
+    return `<li><code>${escapeHtml(line || ' ')}</code><br><span class="zh-only">步骤 ${i + 1}：${zh}</span><span class="en-only">Step ${i + 1}: ${en}</span></li>`;
+  }).join('');
+  return `<details class="walkthrough"><summary><span class="zh-only">逐行讲解：先看完整例子，再一步一步跟读</span><span class="en-only">Step-by-step walkthrough</span></summary><ol>${rows}</ol></details>`;
+}
+
+function runExample(id) {
+  const lesson = LESSONS.find(x => x.id === id);
+  const target = document.getElementById(`exampleOutput_${id.replace('.', '_')}`);
+  try {
+    const result = lesson.lang === 'SQL' ? executeSql(lesson.example) : executePython(lesson.example);
+    target.innerHTML = result.rows ? renderResultTable(result.rows) : `<pre class="console-out">${escapeHtml(result.text)}</pre>`;
+  } catch (err) {
+    target.innerHTML = `<pre class="console-out">Error: ${escapeHtml(err.message)}</pre>`;
+  }
+}
+
+function loadExampleIntoEditor(id) {
+  const lesson = LESSONS.find(x => x.id === id);
+  state.code[id] = lesson.example;
+  saveState();
+  renderLesson();
+}
+
+function selectLesson(id) {
+  advancedMode = false;
+  document.getElementById('advancedTrack').style.display = 'none';
+  document.getElementById('lessonContainer').style.display = '';
+  state.currentId = id;
+  saveState();
+  renderSidebar();
+  renderLesson();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openAdvanced() {
+  advancedMode = true;
+  document.getElementById('lessonContainer').style.display = 'none';
+  document.getElementById('advancedTrack').style.display = 'block';
+  renderSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderLesson() {
+  const idx = LESSONS.findIndex(l => l.id === state.currentId);
+  const l = LESSONS[idx] || LESSONS[0];
+  const st = STAGES.find(s => s.id === l.stage);
+  const currentCode = state.code[l.id] !== undefined ? state.code[l.id] : '';
+  const currentNote = state.notes[l.id] || '';
+  const prevLesson = idx > 0 ? LESSONS[idx - 1] : null;
+  const nextLesson = idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
+  const tagClass = l.lang === 'SQL' ? 'tag-sql' : (l.lang === 'PY' ? 'tag-py' : 'tag-both');
+  const tagText = l.lang === 'BOTH' ? 'SQL + Python' : l.lang;
+
+  const container = document.getElementById('lessonContainer');
+  container.innerHTML = `
+    <div class="lesson-topbar">
+      <div class="breadcrumb">
+        <span class="zh-only">${st.zh}</span>
+        <span class="en-only">${st.en}</span>
+      </div>
+      <span class="tag ${tagClass}">${tagText}</span>
+    </div>
+
+    <h1 class="lesson-heading zh-only">${l.id} ${l.zhTitle}</h1>
+    <div class="lesson-subheading en-only">${l.id} ${l.enTitle}</div>
+
+    <div class="card">
+      <div class="card-title">💡 知识讲解 / Concept Explanation</div>
+      <div class="bilingual-block">
+        <div class="zh-only">${l.zhDesc}</div>
+        <div class="en-only en-text">${l.enDesc}</div>
+      </div>
+      <div class="code-example">${escapeHtml(l.example)}</div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px;">
+        <button type="button" class="btn-primary" onclick="runExample('${l.id}')">▶ 运行完整示例 / Run full example</button>
+        <button type="button" class="btn-ghost" onclick="loadExampleIntoEditor('${l.id}')">把示例放入编辑器 / Edit this example</button>
+      </div>
+      <div id="exampleOutput_${l.id.replace('.', '_')}" class="example-output"></div>
+      ${buildLessonWalkthrough(l)}
+    </div>
+
+    <div class="sandbox-card">
+      <div class="sandbox-header">
+        <div class="sandbox-title">⚡ 动手练习 / Hands-on Practice</div>
+        <span style="font-size:12px;color:var(--text-muted);">快捷键: Ctrl / Cmd + Enter</span>
+      </div>
+      <div class="challenge-prompt">
+        <div class="zh-only"><strong>🎯 本课任务：</strong>${l.challengeZh}</div>
+        <div class="en-only" style="margin-top:4px;color:var(--text-secondary);"><strong>🎯 Task:</strong> ${l.challengeEn}</div>
+      </div>
+      <textarea id="codeEditor" class="code-editor" spellcheck="false" oninput="saveDraftCode('${l.id}', this.value)">${escapeHtml(currentCode)}</textarea>
+      <div class="sandbox-toolbar">
+        <div class="btn-group">
+          <button type="button" class="btn-primary" onclick="runSandbox(false)">▶ 运行代码 / Run</button>
+          <button type="button" class="btn-success" onclick="runSandbox(true)">✓ 提交通关 / Verify</button>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-ghost" onclick="loadSolution('${l.id}')">加载完整参考解答 / Load full reference solution</button>
+          <button type="button" class="btn-ghost" onclick="resetCode('${l.id}')">↺ 重置 / Reset</button>
+        </div>
+      </div>
+      <div class="output-pane">
+        <div class="output-label">
+          <span>运行结果 / Output</span>
+          <span id="execTime"></span>
+        </div>
+        <div id="outputDisplay" class="console-out">编辑左侧代码后运行；通过检查后再进入下一课。 / Edit the code, run it, then pass the check to continue.</div>
+        <div id="verifyBanner" class="verify-banner"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📝 我的学习笔记 / Personal Notes</div>
+      <textarea class="notes-area" placeholder="写下你的心得或笔记（自动保存在本地，随时可导出为 GitHub Markdown）..." oninput="saveNote('${l.id}', this.value)">${escapeHtml(currentNote)}</textarea>
+    </div>
+
+    <div class="lesson-footer-nav">
+      ${prevLesson ? `<button type="button" class="btn-ghost" onclick="selectLesson('${prevLesson.id}')">← 上一课 (${prevLesson.id})</button>` : '<span></span>'}
+      ${nextLesson ? `<button type="button" class="btn-primary" onclick="selectLesson('${nextLesson.id}')">下一课 (${nextLesson.id}) →</button>` : '<span style="color:var(--success);font-weight:600;">🎉 已完成 24 节核心课程。继续完成完整项目，检验实战能力。 / Core lessons complete. Continue with the capstone project.</span>'}
+    </div>
+  `;
+
+  const ed = document.getElementById('codeEditor');
+  ed.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const s = ed.selectionStart, end = ed.selectionEnd;
+      ed.value = ed.value.substring(0, s) + '    ' + ed.value.substring(end);
+      ed.selectionStart = ed.selectionEnd = s + 4;
+      saveDraftCode(l.id, ed.value);
+    } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      runSandbox(true);
+    }
+  });
+}
+
+function saveDraftCode(id, val) { state.code[id] = val; saveState(); }
+function saveNote(id, val) { state.notes[id] = val; saveState(); }
+function resetCode(id) {
+  state.code[id] = '';
+  saveState();
+  renderLesson();
+}
+
+function loadSolution(id) {
+  const l = LESSONS.find(x => x.id === id);
+  state.code[id] = l.solutionCode;
+  saveState();
+  renderLesson();
+}
+
+function runSandbox(verify) {
+  const l = LESSONS.find(x => x.id === state.currentId);
+  const code = document.getElementById('codeEditor').value;
+  const outEl = document.getElementById('outputDisplay');
+  const banner = document.getElementById('verifyBanner');
+  const t0 = performance.now();
+
+  try {
+    const res = l.lang === 'SQL' ? executeSql(code) : executePython(code);
+    const dt = (performance.now() - t0).toFixed(1);
+    document.getElementById('execTime').textContent = `${dt} ms`;
+
+    if (res.rows) {
+      outEl.innerHTML = renderResultTable(res.rows);
+    } else {
+      outEl.textContent = res.text;
+    }
+
+    if (verify) {
+      const passed = l.validate(res);
+      if (passed) {
+        state.completed[l.id] = true;
+        saveState();
+        updateProgress();
+        renderSidebar();
+        banner.className = 'verify-banner pass';
+        banner.textContent = '✅ 恭喜通关！本课进度已自动保存。 / Passed! Progress saved.';
+      } else {
+        banner.className = 'verify-banner fail';
+        banner.textContent = '❌ 结果还未通过。修改代码后再次运行验证。 / Not passed yet. Revise your code and verify again.';
+      }
+    } else {
+      banner.className = 'verify-banner';
+    }
+  } catch (err) {
+    outEl.textContent = 'Error: ' + err.message;
+    if (verify) {
+      banner.className = 'verify-banner fail';
+      banner.textContent = '❌ 代码运行出错，请检查拼写或缩进。 / Syntax or execution error.';
+    }
+  }
+}
+
+function renderResultTable(rows) {
+  if (!rows.length) return '(查询结果为空 / 0 rows)';
+  const cols = Object.keys(rows[0]);
+  let html = '<div class="table-scroll"><table class="data-table"><thead><tr>';
+  for (const c of cols) html += `<th>${escapeHtml(c)}</th>`;
+  html += '</tr></thead><tbody>';
+  for (const r of rows) {
+    html += '<tr>';
+    for (const c of cols) html += `<td>${r[c] === null ? '<em>NULL</em>' : escapeHtml(String(r[c]))}</td>`;
+    html += '</tr>';
+  }
+  html += '</tbody></table></div>';
+  return html;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function openModal(id) {
+  if (id === 'schemaModal') renderSchema();
+  if (id === 'glossaryModal') renderGlossary();
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function renderSchema() {
+  const body = document.getElementById('schemaBody');
+  let html = '<div class="schema-grid">';
+  for (const [tbl, rows] of Object.entries(DB)) {
+    const sample = rows[0] || {};
+    html += `<div class="schema-card"><h5>${tbl} (${rows.length} 行)</h5><ul>`;
+    for (const [col, val] of Object.entries(sample)) {
+      const typ = typeof val === 'number' ? 'NUMBER' : 'TEXT';
+      html += `<li><span>${col}</span><span>${typ}</span></li>`;
+    }
+    html += '</ul></div>';
+  }
+  html += '</div>';
+  body.innerHTML = html;
+}
+
+function renderGlossary() {
+  const q = (document.getElementById('glossarySearch').value || '').toLowerCase();
+  const body = document.getElementById('glossaryBody');
+  const filtered = GLOSSARY.filter(g => `${g.en} ${g.zh} ${g.desc}`.toLowerCase().includes(q));
+  body.innerHTML = filtered.map(g => `
+    <tr>
+      <td><strong>${g.en}</strong></td>
+      <td>${g.zh}</td>
+      <td>${g.desc}</td>
+    </tr>
+  `).join('');
+}
+
+function exportMarkdownNotes() {
+  const lines = [
+    '# SQL + Python 学习笔记 / Study Notes',
+    `导出日期 / Exported: ${new Date().toISOString().slice(0, 10)}`,
+    `学习进度 / Progress: ${Object.keys(state.completed).filter(k => state.completed[k]).length} / ${LESSONS.length}`,
+    ''
+  ];
+  for (const l of LESSONS) {
+    const status = state.completed[l.id] ? '[x]' : '[ ]';
+    lines.push(`## ${status} ${l.id} ${l.zhTitle} | ${l.enTitle}`);
+    if (state.notes[l.id]) {
+      lines.push('**我的笔记 / Notes:**');
+      lines.push(state.notes[l.id]);
+      lines.push('');
+    }
+    if (state.completed[l.id] && state.code[l.id]) {
+      const fence = l.lang === 'SQL' ? 'sql' : 'python';
+      lines.push(`\`\`\`${fence}`);
+      lines.push(state.code[l.id]);
+      lines.push('```');
+      lines.push('');
+    }
+  }
+  const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'SQL-Python-Study-Notes.md';
+  a.click();
+}
+
+// Init
+document.documentElement.setAttribute('data-theme', state.theme);
+document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+setLangMode(state.langMode);
+updateProgress();
+</script>
+
+
+
+
+
+</body></html>
