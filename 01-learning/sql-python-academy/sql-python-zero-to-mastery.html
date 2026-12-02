@@ -7,9 +7,9 @@
 <style>
 body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#F8FAFC;color:#0F172A}
 .box{text-align:center;padding:24px}
-.spinner{width:36px;height:36px;border:3px solid #E2E8F0;border-top-color:#2563EB;border-radius:50%;animation:s 0.8s linear infinite;margin:0 auto 16px}
+.spinner{width:36px;height:36px;border:3px solid #E2E8F0;border-top-color:#2563EB;border-radius:50%;animation:s .8s linear infinite;margin:0 auto 16px}
 @keyframes s{to{transform:rotate(360deg)}}
-.error{color:#DC2626;max-width:420px}
+.error{color:#DC2626;max-width:480px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -18,10 +18,19 @@ body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-co
   <div id="msg">正在加载交互课程… Loading studio…</div>
 </div>
 <script>
-const B64 = "PLACEHOLDER_B64";
+async function loadText(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('Failed to load ' + url + ' (' + r.status + ')');
+  return r.text();
+}
 async function boot() {
   try {
-    const bin = Uint8Array.from(atob(B64), c => c.charCodeAt(0));
+    const parts = await Promise.all([
+      loadText('payload-0.txt'),
+      loadText('payload-1.txt'),
+      loadText('payload-2.txt')
+    ]);
+    const bin = Uint8Array.from(atob(parts.join('')), c => c.charCodeAt(0));
     let html;
     if (typeof DecompressionStream !== 'undefined') {
       const ds = new DecompressionStream('gzip');
@@ -42,7 +51,9 @@ async function boot() {
   } catch (e) {
     document.getElementById('spin').style.display = 'none';
     document.getElementById('msg').className = 'error';
-    document.getElementById('msg').textContent = '加载失败 / Load failed: ' + e.message;
+    document.getElementById('msg').innerHTML =
+      '加载失败 / Load failed: ' + e.message +
+      '<br><br>请下载本文件夹内全部文件后，用浏览器直接打开本页面。<br>Download all files in this folder and open this page locally.';
   }
 }
 boot();
