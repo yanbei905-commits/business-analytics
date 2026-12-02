@@ -4,14 +4,14 @@
 我是颜焙，马来西亚国立大学经济与管理学院，工商管理专业。
 
 这是我的**统一仓库**，把学习练习、课程作业和作品集都放在一起。同时服务于：
-- 回国求职
+- 求职
 - 海外硕士申请
 
 **English**  
 I am Yan Bei, Faculty of Economics and Management, UKM. Major in Business Administration.
 
 This is my **single unified repository** for learning practice, course assignments, and portfolio projects. It supports both:
-- Job applications in China
+- Job applications
 - Overseas Master’s applications
 
 **Repository**: https://github.com/yanbei905-commits/business-analytics
