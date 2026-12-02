@@ -3,14 +3,14 @@
 **中文**  
 我是颜焙，马来西亚国立大学经济与管理学院，工商管理专业。
 
-这是我的**统一仓库**，把学习练习、课程作业和作品集都放在一起，避免多个仓库来回切换。同时服务于：
+这是我的**统一仓库**，把学习练习、课程作业和作品集都放在一起。同时服务于：
 - 回国求职
 - 海外硕士申请
 
 **English**  
 I am Yan Bei, Faculty of Economics and Management, UKM. Major in Business Administration.
 
-This is my **single unified repository** for learning practice, course assignments, and portfolio projects—so I don’t need to juggle multiple repos. It supports both:
+This is my **single unified repository** for learning practice, course assignments, and portfolio projects. It supports both:
 - Job applications in China
 - Overseas Master’s applications
 
@@ -25,6 +25,9 @@ business-analytics/
 ├── README.md
 ├── 01-learning/
 │   ├── roadmap.md
+│   ├── sql-python-academy/          # Interactive SQL + Python studio
+│   │   ├── README.md
+│   │   └── sql-python-zero-to-mastery.html
 │   └── sql/sample-database/
 ├── 02-coursework/
 │   └── EPPM2033-International-Business/
@@ -47,6 +50,8 @@ business-analytics/
 ## Current Content | 当前内容
 
 ### Learning | 学习材料
+- **SQL + Python 从基础到进阶**（交互式工作室）→ `01-learning/sql-python-academy/`  
+  下载 `sql-python-zero-to-mastery.html` 用浏览器打开即可学（24 课、内置沙箱、中英双语）
 - SQL / Python 路线图
 - 零售业务示例数据库 schema
 
