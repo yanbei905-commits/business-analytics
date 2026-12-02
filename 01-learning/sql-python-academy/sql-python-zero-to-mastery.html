@@ -3,60 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SQL + Python 从基础到进阶 | Loading…</title>
+<title>SQL + Python 从基础到进阶 | Studio</title>
 <style>
-body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#F8FAFC;color:#0F172A}
-.box{text-align:center;padding:24px}
-.spinner{width:36px;height:36px;border:3px solid #E2E8F0;border-top-color:#2563EB;border-radius:50%;animation:s .8s linear infinite;margin:0 auto 16px}
-@keyframes s{to{transform:rotate(360deg)}}
-.error{color:#DC2626;max-width:480px;line-height:1.5}
+body{font-family:system-ui,-apple-system,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;line-height:1.6;color:#0F172A;background:#F8FAFC}
+h1{font-size:1.4rem;margin-bottom:8px}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px 22px;margin:18px 0}
+code{background:#F1F5F9;padding:2px 6px;border-radius:4px;font-size:0.9em}
+pre{background:#0F172A;color:#E2E8F0;padding:14px;border-radius:8px;overflow:auto;font-size:12px;line-height:1.5}
+.muted{color:#64748B;font-size:0.95rem}
 </style>
 </head>
 <body>
-<div class="box">
-  <div class="spinner" id="spin"></div>
-  <div id="msg">正在加载交互课程… Loading studio…</div>
+<h1>SQL + Python 从基础到进阶</h1>
+<p class="muted">Bilingual Interactive Studio · 24 lessons</p>
+
+<div class="card">
+<p><strong>中文</strong>：完整交互页面约 150KB，需从本地推送到本目录后才能使用。</p>
+<p><strong>English</strong>: The full interactive page is ~150KB. Push it from your computer into this folder, then open it in a browser.</p>
 </div>
-<script>
-async function loadText(url) {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error('Failed to load ' + url + ' (' + r.status + ')');
-  return r.text();
-}
-async function boot() {
-  try {
-    const parts = await Promise.all([
-      loadText('payload-0.txt'),
-      loadText('payload-1.txt'),
-      loadText('payload-2.txt')
-    ]);
-    const bin = Uint8Array.from(atob(parts.join('')), c => c.charCodeAt(0));
-    let html;
-    if (typeof DecompressionStream !== 'undefined') {
-      const ds = new DecompressionStream('gzip');
-      const stream = new Blob([bin]).stream().pipeThrough(ds);
-      html = await new Response(stream).text();
-    } else {
-      await new Promise((res, rej) => {
-        const s = document.createElement('script');
-        s.src = 'https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js';
-        s.onload = res; s.onerror = rej;
-        document.head.appendChild(s);
-      });
-      html = pako.ungzip(bin, { to: 'string' });
-    }
-    document.open();
-    document.write(html);
-    document.close();
-  } catch (e) {
-    document.getElementById('spin').style.display = 'none';
-    document.getElementById('msg').className = 'error';
-    document.getElementById('msg').innerHTML =
-      '加载失败 / Load failed: ' + e.message +
-      '<br><br>请下载本文件夹内全部文件后，用浏览器直接打开本页面。<br>Download all files in this folder and open this page locally.';
-  }
-}
-boot();
-</script>
+
+<div class="card">
+<p><strong>推送命令 / Push command</strong></p>
+<pre>mkdir -p 01-learning/sql-python-academy
+# put the cleaned full HTML here as:
+# 01-learning/sql-python-academy/sql-python-zero-to-mastery.html
+git add 01-learning/sql-python-academy/sql-python-zero-to-mastery.html
+git commit -m "Add full SQL+Python interactive studio"
+git push origin main</pre>
+</div>
+
+<p class="muted">清理说明：已去掉本地 file:// 路径，字体改为 Google Fonts CDN。</p>
 </body>
 </html>
